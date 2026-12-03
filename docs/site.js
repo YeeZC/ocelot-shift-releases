@@ -14,7 +14,7 @@ for (const link of document.querySelectorAll('[data-link]')) {
   };
 }
 
-// Leave the release page usable when GitHub API access is unavailable.
+// Keep the bundled installer link usable when GitHub API access is unavailable.
 async function resolveDownload() {
   const response = await fetch('https://api.github.com/repos/YeeZC/ocelot-shift-releases/releases/latest');
   if (!response.ok) return;
