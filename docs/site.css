@@ -64,3 +64,61 @@ footer {border:0;font-size:14px;padding:24px 0 48px}
   .scene article {min-height:0}.scene aside {border-left:0;border-top:1px solid var(--line)}
   .chapter dl,.faq details:first-child {margin-top:22px}
 }
+
+/* The opening adopts the application's review desk as its main illustration. */
+.opening {
+  color:#f4f7ef;background:#173a31;
+  background-image:linear-gradient(115deg,#16392f 0%,#194236 52%,#245143 100%);
+  padding-bottom:clamp(24px,4vw,60px);
+}
+.opening header,#top,.content,footer {width:min(1224px,92%);margin-inline:auto}
+.opening header {border-color:#557368}
+.opening nav a {padding-block:8px}
+.opening .brand {letter-spacing:-.035em}
+.opening .lead {padding:clamp(28px,4vw,60px) 0 26px;align-items:end;grid-template-columns:minmax(0,1fr) auto}
+.hero-copy h1 {font-size:clamp(40px,4.6vw,74px);line-height:1.08;letter-spacing:-.038em;text-wrap:balance}
+.hero-copy p {color:#d2e3d8;margin:14px 0 0;max-width:55ch}
+.download {text-align:end}
+.download .cta {background:#def5a1;color:#17392b;padding:12px 20px;border-radius:7px}
+.download .cta span {margin-left:18px}
+.download small {display:block;margin:6px 0 0;color:#c3d8cb;font-size:12px}
+.stage {border-top:1px solid #557368}
+.stage-head,figcaption {display:flex;justify-content:space-between;align-items:center;gap:14px}
+.stage-head {padding:12px 0}
+.stage-head strong {font-size:17px;font-weight:600}
+.shots {display:flex;flex-wrap:wrap;gap:3px}
+.shots button {color:#dfebe3;background:transparent;border:0;border-radius:5px;padding:8px 13px}
+.shots button:hover {background:#305448}
+.shots button[aria-pressed=true] {background:#dce8dc;color:#203d32}
+figure {margin:0}
+figure>a {display:block;overflow:hidden;border-radius:9px 9px 0 0;background:#fffefb;cursor:zoom-in}
+figure img {width:100%;height:auto;max-height:min(46vw,490px);object-fit:cover;object-position:top;display:block}
+figcaption {background:#f4f6ed;color:#23392c;padding:11px 18px;font-size:14px;border-radius:0 0 9px 9px}
+figcaption a {white-space:nowrap;text-decoration:underline}
+.sample {color:#c5dace;font-size:12px;margin-top:8px}
+.content .chapter {column-gap:12%;padding-block:clamp(40px,5vw,75px)}
+.chapter h2 {letter-spacing:-.04em;max-width:14em}
+.chapter small {font-weight:700}
+.practice {margin:20px 0 0;padding:16px 20px;background:var(--soft);border-radius:8px}
+.practice .demo {margin-top:16px}
+.practice+section {border-top:none}
+dialog {background:var(--paper);color:var(--ink);padding:8px;max-width:96vw;max-height:94dvh;border:1px solid var(--line);border-radius:8px}
+dialog::backdrop {background:rgb(9 25 19 / .83)}
+dialog form {text-align:end}
+dialog button {border:0;background:var(--soft);border-radius:6px;padding:6px 12px;margin-bottom:6px}
+dialog img {display:block;max-width:100%;height:auto;max-height:80dvh;object-fit:contain}
+.opening :focus-visible {outline-color:#dcf990}
+::selection {background:#d0e7ab;color:#1b3425}
+@media(max-width:730px) {
+  .opening .lead {grid-template-columns:1fr;padding-top:25px}
+  .download {text-align:left;margin-top:15px}
+  .download small {display:inline-block;margin-left:10px}
+  .stage-head {align-items:start;flex-direction:column;gap:4px}
+  .shots {gap:2px}.shots button {padding:8px 10px;min-height:40px}
+  figure img {max-height:none}
+  figcaption {align-items:start;padding:10px 12px;font-size:13px}
+  .practice {padding:12px}
+}
+figure[data-frame=conversation] img {background:var(--soft);object-fit:contain;height:min(60vw,540px)}
+@media(max-width:730px){figure[data-frame=conversation] img {height:420px}}
+figure[data-frame=workbench] img {max-height:none}

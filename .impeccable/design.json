@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T14:46:28.129222+00:00",
+  "title": "OcelotShift design system",
+  "extensions": {
+    "colorMeta": {
+      "opening": {
+        "role": "neutral",
+        "displayName": "Opening",
+        "tonalRamp": [
+          "oklch(15% 0.0440 174.2)",
+          "oklch(26% 0.0440 174.2)",
+          "oklch(38% 0.0440 174.2)",
+          "oklch(49% 0.0440 174.2)",
+          "oklch(61% 0.0440 174.2)",
+          "oklch(72% 0.0440 174.2)",
+          "oklch(84% 0.0440 174.2)",
+          "oklch(95% 0.0440 174.2)"
+        ]
+      },
+      "opening-ink": {
+        "role": "neutral",
+        "displayName": "Opening Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0110 123.5)",
+          "oklch(26% 0.0110 123.5)",
+          "oklch(38% 0.0110 123.5)",
+          "oklch(49% 0.0110 123.5)",
+          "oklch(61% 0.0110 123.5)",
+          "oklch(72% 0.0110 123.5)",
+          "oklch(84% 0.0110 123.5)",
+          "oklch(95% 0.0110 123.5)"
+        ]
+      },
+      "download": {
+        "role": "primary",
+        "displayName": "Download",
+        "tonalRamp": [
+          "oklch(15% 0.1098 121.0)",
+          "oklch(26% 0.1098 121.0)",
+          "oklch(38% 0.1098 121.0)",
+          "oklch(49% 0.1098 121.0)",
+          "oklch(61% 0.1098 121.0)",
+          "oklch(72% 0.1098 121.0)",
+          "oklch(84% 0.1098 121.0)",
+          "oklch(95% 0.1098 121.0)"
+        ]
+      },
+      "download-ink": {
+        "role": "neutral",
+        "displayName": "Download Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0475 164.3)",
+          "oklch(26% 0.0475 164.3)",
+          "oklch(38% 0.0475 164.3)",
+          "oklch(49% 0.0475 164.3)",
+          "oklch(61% 0.0475 164.3)",
+          "oklch(72% 0.0475 164.3)",
+          "oklch(84% 0.0475 164.3)",
+          "oklch(95% 0.0475 164.3)"
+        ]
+      },
+      "selected": {
+        "role": "neutral",
+        "displayName": "Selected",
+        "tonalRamp": [
+          "oklch(15% 0.0205 145.4)",
+          "oklch(26% 0.0205 145.4)",
+          "oklch(38% 0.0205 145.4)",
+          "oklch(49% 0.0205 145.4)",
+          "oklch(61% 0.0205 145.4)",
+          "oklch(72% 0.0205 145.4)",
+          "oklch(84% 0.0205 145.4)",
+          "oklch(95% 0.0205 145.4)"
+        ]
+      },
+      "selected-ink": {
+        "role": "neutral",
+        "displayName": "Selected Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0405 167.6)",
+          "oklch(26% 0.0405 167.6)",
+          "oklch(38% 0.0405 167.6)",
+          "oklch(49% 0.0405 167.6)",
+          "oklch(61% 0.0405 167.6)",
+          "oklch(72% 0.0405 167.6)",
+          "oklch(84% 0.0405 167.6)",
+          "oklch(95% 0.0405 167.6)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.0066 106.5)",
+          "oklch(26% 0.0066 106.5)",
+          "oklch(38% 0.0066 106.5)",
+          "oklch(49% 0.0066 106.5)",
+          "oklch(61% 0.0066 106.5)",
+          "oklch(72% 0.0066 106.5)",
+          "oklch(84% 0.0066 106.5)",
+          "oklch(95% 0.0066 106.5)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0041 91.4)",
+          "oklch(26% 0.0041 91.4)",
+          "oklch(38% 0.0041 91.4)",
+          "oklch(49% 0.0041 91.4)",
+          "oklch(61% 0.0041 91.4)",
+          "oklch(72% 0.0041 91.4)",
+          "oklch(84% 0.0041 91.4)",
+          "oklch(95% 0.0041 91.4)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0273 165.6)",
+          "oklch(26% 0.0273 165.6)",
+          "oklch(38% 0.0273 165.6)",
+          "oklch(49% 0.0273 165.6)",
+          "oklch(61% 0.0273 165.6)",
+          "oklch(72% 0.0273 165.6)",
+          "oklch(84% 0.0273 165.6)",
+          "oklch(95% 0.0273 165.6)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0213 155.3)",
+          "oklch(26% 0.0213 155.3)",
+          "oklch(38% 0.0213 155.3)",
+          "oklch(49% 0.0213 155.3)",
+          "oklch(61% 0.0213 155.3)",
+          "oklch(72% 0.0213 155.3)",
+          "oklch(84% 0.0213 155.3)",
+          "oklch(95% 0.0213 155.3)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "oklch(15% 0.1461 145.5)",
+          "oklch(26% 0.1461 145.5)",
+          "oklch(38% 0.1461 145.5)",
+          "oklch(49% 0.1461 145.5)",
+          "oklch(61% 0.1461 145.5)",
+          "oklch(72% 0.1461 145.5)",
+          "oklch(84% 0.1461 145.5)",
+          "oklch(95% 0.1461 145.5)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft",
+        "tonalRamp": [
+          "oklch(15% 0.0111 123.5)",
+          "oklch(26% 0.0111 123.5)",
+          "oklch(38% 0.0111 123.5)",
+          "oklch(49% 0.0111 123.5)",
+          "oklch(61% 0.0111 123.5)",
+          "oklch(72% 0.0111 123.5)",
+          "oklch(84% 0.0111 123.5)",
+          "oklch(95% 0.0111 123.5)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "oklch(15% 0.0115 141.3)",
+          "oklch(26% 0.0115 141.3)",
+          "oklch(38% 0.0115 141.3)",
+          "oklch(49% 0.0115 141.3)",
+          "oklch(61% 0.0115 141.3)",
+          "oklch(72% 0.0115 141.3)",
+          "oklch(84% 0.0115 141.3)",
+          "oklch(95% 0.0115 141.3)"
+        ]
+      }
+    },
+    "shadows": [
+      {
+        "name": "Exercise",
+        "value": "0 15px 40px #15211812",
+        "purpose": "Separate the embedded practice workspace from its surround."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "Single-column layout",
+        "value": "730px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Download for macOS",
+      "kind": "button",
+      "description": "Download for macOS",
+      "html": "<a class=\"ds-download\" href=\"#download\">Download for macOS　↓</a>",
+      "css": ".ds-download{display:inline-block;background:#def5a1;color:#17392b;padding:12px 20px;border-radius:7px;font:600 16px/1.65 sans-serif;text-decoration:none}.ds-download:hover{text-decoration:underline}.ds-download:focus-visible{outline:3px solid #dcf990;outline-offset:3px}",
+      "refersTo": "download"
+    },
+    {
+      "name": "Workspace views",
+      "kind": "custom",
+      "description": "Workspace views",
+      "html": "<div class=\"ds-views\"><button>Source</button><button aria-pressed=\"true\">Review</button><button>Outcome</button></div>",
+      "css": ".ds-views{display:flex;gap:3px;background:#173a31;padding:8px}.ds-views button{font:16px/1.65 sans-serif;border:0;background:transparent;color:#dfebe3;border-radius:5px;padding:8px 13px}.ds-views button:hover{background:#305448}.ds-views [aria-pressed=true]{background:#dce8dc;color:#203d32}.ds-views button:focus-visible{outline:3px solid #dcf990;outline-offset:3px}",
+      "refersTo": "selected-view"
+    },
+    {
+      "name": "Chapter navigation",
+      "kind": "nav",
+      "description": "Chapter navigation",
+      "html": "<nav class=\"ds-nav\"><a href=\"#research\">Research</a><a href=\"#wiki\">Wiki</a><a href=\"#agent\">Agent</a></nav>",
+      "css": ".ds-nav{display:flex;gap:clamp(12px,3vw,38px);background:#173a31;padding:10px;color:#f4f7ef;font:14px/1.65 sans-serif}.ds-nav a{color:inherit;padding-block:8px;text-decoration:none}.ds-nav a:hover{text-decoration:underline}.ds-nav a:focus-visible{outline:3px solid #dcf990;outline-offset:3px}"
+    },
+    {
+      "name": "Proposed edit",
+      "kind": "custom",
+      "description": "Proposed edit",
+      "html": "<div class=\"ds-diff\"><del>108</del><ins>120</ins></div>",
+      "css": ".ds-diff{font:16px/1.65 sans-serif}.ds-diff>*{display:block;padding:4px 10px}.ds-diff del{background:#f7dfdb;color:#703c34}.ds-diff ins{background:#dceddc;color:#31563c;text-decoration:none}"
+    },
+    {
+      "name": "Evidence caption",
+      "kind": "custom",
+      "description": "Evidence caption",
+      "html": "<div class=\"ds-caption\"><span>Inspect the citation and the diff before accepting.</span><a href=\"#view\">Full size ↗</a></div>",
+      "css": ".ds-caption{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#f4f6ed;color:#23392c;padding:11px 18px;border-radius:0 0 9px 9px;font:14px/1.65 sans-serif}.ds-caption a{color:inherit;white-space:nowrap}.ds-caption a:hover{text-underline-offset:4px}.ds-caption a:focus-visible{outline:3px solid #097322;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The research workbench",
+    "overview": "The visitor can inspect a live mathematics workspace and focus on either the book or the agent conversation. The workspace screenshot carries the detail. A short caption explains what to look for.",
+    "keyCharacteristics": [
+      "Real product views with readable captions",
+      "Compact bilingual navigation beside the cat mark",
+      "Distinct surfaces for source material and agent commentary"
+    ],
+    "rules": [],
+    "dos": [
+      "Do keep the citation, proposed change and accepted result identifiable in the example.",
+      "Do keep the full-size view reachable by keyboard."
+    ],
+    "donts": [
+      "Don't present illustrative research as a customer record."
+    ]
+  }
+}

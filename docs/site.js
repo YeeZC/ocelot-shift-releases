@@ -29,3 +29,23 @@ async function resolveDownload() {
   }
 }
 resolveDownload().catch(() => {});
+
+const shotButtons = document.querySelectorAll('[data-shot]');
+const frames = document.querySelectorAll('[data-frame]');
+for (const button of shotButtons) {
+  button.addEventListener('click', () => {
+    for (const tab of shotButtons) tab.setAttribute('aria-pressed', String(tab === button));
+    for (const frame of frames) frame.hidden = frame.dataset.frame !== button.dataset.shot;
+  });
+}
+const viewer = document.getElementById('viewer');
+for (const link of document.querySelectorAll('.zoom')) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || matchMedia("(max-width: 730px)").matches || !viewer.showModal) return;
+    event.preventDefault();
+    const image = viewer.querySelector('img') || viewer.appendChild(new Image());
+    image.src = link.href;
+    image.alt = link.closest('figure').querySelector('img').alt;
+    viewer.showModal();
+  });
+}
