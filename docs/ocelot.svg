@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="220 275 810 715" width="1024" height="1024" role="img" aria-labelledby="title">
+  <title id="title">OcelotShift — Spring Green</title>
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="100%" y2="80%">
+      <stop stop-color="#8be366"/>
+      <stop offset="1" stop-color="#95e76b"/>
+    </linearGradient>
+    <path id="silhouette" d="M250 696 288 596 359 324Q368 305 378 302Q383 302 390 308L540 425H711L865 307Q873 299 880 306Q888 312 892 327L955 594 999 687 948 830Q944 836 940 840L793 959H440L299 835Z"/>
+    <clipPath id="cat"><use href="#silhouette"/></clipPath>
+  </defs>
+  <g clip-path="url(#cat)">
+    <use href="#silhouette" fill="#59cf7c"/>
+    <path d="M245 704 352 310 380 302 338 635Z" fill="#ccf96f"/>
+    <path d="m380 302 145 198-134 94-53 41Z" fill="#baf285"/>
+    <path d="m380 302 163 121-18 77Z" fill="#a2e97c"/>
+    <path d="M525 498 540 424H712L790 495 391 594Z" fill="#5bd17d"/>
+    <path d="M709 424 875 300 790 495Z" fill="#63d783"/>
+    <path d="M875 300 957 595 979 633 789 498Z" fill="#52cb78"/>
+    <path d="M788 493 972 619 1001 687 894 720Z" fill="#3cc070"/>
+    <path d="M249 695 391 594 790 495 895 718 668 883H540Z" fill="url(#face)"/>
+    <path d="M248 694 540 882 441 961 284 848Z" fill="#58cf7b"/>
+    <path d="M539 882H668L795 961H438Z" fill="#50ca76"/>
+    <path d="M667 882 895 718 1000 686 954 833 794 960Z" fill="#41c272"/>
+  </g>
+</svg>
