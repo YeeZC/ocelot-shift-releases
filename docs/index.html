@@ -1,13 +1,747 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>OcelotShift · 与 Agent 一起，把资料编成 Wiki</title><meta name="description" content="把论文、网页和观察笔记放进本地资料库。让 Agent 找证据、起草 Wiki、接手后续任务，每一处引用和修改都可以回来看。"><link rel="icon" href="./ocelot.svg"><link rel="stylesheet" href="./site.css"><script defer src="./site.js"></script></head><body><!-- Impeccable 6d707364 | THESIS: the reviewed change is the proof. FIRST VIEWPORT: an ink-green field frames a real three-pane review with a compact headline and installer. PATH: inspect evidence, review, verify receipt, explore research and tasks. INTERACTION: select and enlarge an actual workspace capture. CONSTRAINTS: bilingual static Pages, sample data, system appearance, keyboard access. -->
-<div class="opening"><header><a class="brand" href="./"><img src="./ocelot.svg" alt="">OcelotShift</a><nav><a href="#research">研究</a><a href="#wiki">Wiki</a><a href="#agent">Agent</a><a href="en/">English</a></nav></header>
-<div id="top"><section class="lead"><div class="hero-copy"><h1>把资料交给 Agent，<br>把结论留在 Wiki。</h1><p>一个本地优先的研究工作台。在同一扇窗口里读原文、和 Agent 讨论、审阅每一处知识更新。</p></div><div class="download"><a class="cta" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.2/OcelotShift-0.1.2-macOS-arm64.dmg">下载 macOS 版 <span aria-hidden="true">↓</span></a><small>macOS · Apple Silicon</small></div></section><section class="stage" aria-label="工作台实景"><div class="stage-head"><strong>工作台实景</strong><div class="shots"><button data-shot="workbench" aria-pressed="true">完整工作台</button><button data-shot="book" aria-pressed="false">书稿与笔记</button><button data-shot="conversation" aria-pressed="false">Agent 对话</button></div></div><figure data-frame="workbench" ><a class="zoom" href="./media/workbench.png" aria-label="放大截图 · 完整工作台"><img src="./media/workbench.png" width="2558" height="1678" alt="左侧是练习册目录，中间打开级数章节，右侧保留正在讨论的导数题。" loading="eager"></a><figcaption><span>左侧是练习册目录，中间打开级数章节，右侧保留正在讨论的导数题。</span><a class="zoom" href="./media/workbench.png">查看大图 ↗</a></figcaption></figure><figure data-frame="book" hidden><a class="zoom" href="./media/book.png" aria-label="放大截图 · 书稿与笔记"><img src="./media/book.png" width="1655" height="1460" alt="在本地 Markdown 书稿里查看章节编号、已完成小节和生成状态。" loading="lazy"></a><figcaption><span>在本地 Markdown 书稿里查看章节编号、已完成小节和生成状态。</span><a class="zoom" href="./media/book.png">查看大图 ↗</a></figcaption></figure><figure data-frame="conversation" hidden><a class="zoom" href="./media/conversation.png" aria-label="放大截图 · Agent 对话"><img src="./media/conversation.png" width="870" height="1580" alt="Agent 对照解题过程，检查导数符号和极值成立的条件。" loading="lazy"></a><figcaption><span>Agent 对照解题过程，检查导数符号和极值成立的条件。</span><a class="zoom" href="./media/conversation.png">查看大图 ↗</a></figcaption></figure><p class="sample">OcelotShift · macOS 实际使用画面</p></section></div></div><main class="content"><section class="chapter" id="research"><div><small>研究与检索</small><h2>让每个结论都找得到原文。</h2><p>资料可以散落在不同文件里。先读到相关段落，再判断它能不能支撑你的结论。</p></div><dl><div><dt>收件站</dt><dd>保存公开网页快照或可选文本的 PDF。在本地解析，再选择哪些来源交给 Agent 整理。</dd></div><div><dt>PDF 阅读与引用</dt><dd>选中原文复制页码引用，回到笔记里点击它，就能定位到 PDF 对应页面与选区。</dd></div><div><dt>混合检索与图谱</dt><dd>关键词和本地语义检索一起找笔记，可选本地重排。用入链、出链和关系图谱继续追踪相关文档。</dd></div></dl></section><section class="chapter" id="wiki"><div><small>Wiki 编纂</small><h2>把这一次的研究留给下一次。</h2><p>让 Agent 检查库中已有的页面，再决定该补一段证据，还是为一个新概念开一页。</p></div><dl><div><dt>按来源组织</dt><dd>从资料提取来源卡、概念、实体和综合页。用来源链接把知识页与原始材料连起来。</dd></div><div><dt>逐项审阅</dt><dd>查看提案与现有正文的差异，编辑草稿、采纳或拒绝。来源或目标文件发生变化时重新核对。</dd></div><div><dt>带引用的问答</dt><dd>向 Wiki 提问，沿回答中的上角标或文末参考列表打开资料，读一读引文前后的上下文。</dd></div></dl></section><details class="practice"><summary>试一试：从观察笔记到 Wiki 提案</summary><section class="demo" aria-label="交互示例"><div class="bar"><strong>示例工作区 / 林荫路观测</strong><div class="switch"><button aria-pressed="true" data-scene="0">阅读原文</button><button aria-pressed="false" data-scene="1">审阅 Wiki</button><button aria-pressed="false" data-scene="2">跟进任务</button></div></div><div class="scene" data-panel="0" >
-   <article><small>资料 / 现场记录.md</small><h3>午后的两段路</h3><span class="meta">观测笔记 · 6 月 12 日</span><p>从车站走到图书馆，有两条长度相近的路。今天沿两条路各走一次，记录体感与路面情况。</p><blockquote>梧桐路连续三段街区都有树荫。广场路只有入口处有遮挡，中段需要穿过一片露天广场。</blockquote></article>
-   <aside><strong><img src="./ocelot.svg" alt=""> Agent</strong><p class="bubble">整理这次观察，可以得出什么结论？</p><p>这份记录支持比较遮阴的连续性。没有测温数据，还不能推断两条路的温差。</p><button class="next" data-open="1">审阅 Wiki →</button></aside></div><div class="scene" data-panel="1" hidden>
-   <article><small>Wiki / 路线比较.md</small><h3>步行路线的遮阴</h3><span class="meta">Wiki 修改提案</span><p>把一次观察写成可核对的陈述，保留原始记录作为来源。</p><div class="patch"><del>− 梧桐路更凉快。</del><ins>+ 梧桐路连续三个街区有树荫。广场路的中段暴露在阳光下。</ins></div><button class="source" data-open="0">来源 ¹　现场记录.md</button></article>
-   <aside><strong><img src="./ocelot.svg" alt=""> Agent</strong><p class="bubble">把结论补进路线比较页。</p><p>已起草一处修改，并附上原文。可以逐行检查差异后决定是否采纳。</p><button class="next" data-open="2">跟进任务 →</button></aside></div><div class="scene" data-panel="2" hidden>
-   <article><small>任务 / 观测计划</small><h3>下一次怎么验证？</h3><span class="meta">AI 任务 · 待审阅</span><p>交给 Agent 准备下一次观测的记录表，在相同时间段沿两条路线采样。</p><ul class="checklist"><li>确定两条路线的采样点</li><li>记录时间、路段、遮阴与温度，分别保留当天的路线和天气备注。</li></ul></article>
-   <aside><strong><img src="./ocelot.svg" alt=""> Agent</strong><p class="bubble">根据缺失的证据，准备复测清单。</p><p>清单草稿已就绪。实地测量留在你的待办中，确认成果后再完成任务。</p><button class="next" data-open="0">阅读原文 →</button></aside></div></section>
-</details><section class="chapter" id="agent"><div><small>Agent 工作台</small><h2>你定方向，Agent 接着做。</h2><p>研究往往需要多轮。保留对话和工具记录，在执行途中补充要求，在需要决定的地方接手。</p></div><dl><div><dt>模型与协作</dt><dd>连接自己的模型供应商，按支持情况选择思考程度。主 Agent 可以把子问题交给子 Agent，在会话中查看进度。</dd></div><div><dt>引导、排队与审批</dt><dd>运行中可立刻补充方向，或让下一条消息排队。命令权限、澄清和文档审阅都有对应入口。</dd></div><div><dt>任务与书籍</dt><dd>在列表、看板和日历中安排待办。把任务交给 AI，或用 /book 确认大纲后分章撰写，回来审阅成果。</dd></div></dl></section>
-<section class="chapter faq"><div><h2>工作台与安装</h2></div><div><details><summary>编辑器里可以做什么？</summary><p>多标签 Markdown 编辑、属性、大纲、公式、Mermaid 图表和脚注都在同一工作台。选中一段文字提出 AI 修改，也可以用斜杠指令开始写作，检查改动后再接受。</p></details><details><summary>资料存在哪里？模型会看到什么？</summary><p>用本地文件夹作为 Vault，笔记保存为 Markdown。发送给模型的内容取决于引用、工具权限和检索范围。显式附加的外部文件只读；配置的在线模型和网页工具需要网络。</p></details><details><summary>SDK 能操作哪些工作区能力？</summary><p>内置 Agent 可通过 @ocelot/sdk 搜索文档、读取大纲与链接、打开标签、操作任务并查询后台进度。SDK 调用沿用宿主的校验与审批。</p></details><details><summary>如何在 Mac 上安装？</summary><p>下载适用于 Apple Silicon 的 DMG，打开并将 OcelotShift 拖入「应用程序」。当前 v0.1.2 使用 ad-hoc 签名，尚未经过 Apple 公证。版本记录提供安装包和校验摘要。</p></details></div></section></main>
-<dialog id="viewer"><form method="dialog"><button autofocus>关闭大图 ×</button></form></dialog><footer><b>OcelotShift</b><a href="https://github.com/YeeZC/ocelot-shift-releases/releases">版本记录与下载 ↗</a></footer></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>OcelotShift · 本地优先的 Agent 研究与知识工作台</title>
+  <meta name="description" content="OcelotShift 是面向深度研究、科学写作与任务驱动 Agent 的本地优先 macOS 桌面工作台。集 Markdown 笔记、离线 PDF 引用、本地混合语义检索、Wiki 审阅编纂与持久化后台 Agent 于一体。">
+  <link rel="icon" href="./ocelot.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <!-- ==================================================================
+       Header / Masthead
+       ================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="./ocelot.svg" alt="" width="30" height="30">
+        <span>OcelotShift</span>
+        <span class="brand-version" data-version>v0.1.2</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#capabilities">核心能力</a>
+        <a href="#editor">科学编辑</a>
+        <a href="#walkthrough">审阅演练</a>
+        <a href="#agent">Agent 与技能</a>
+        <a href="#local-first">本地与安全</a>
+        <a href="#faq">安装与问答</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题">
+          <svg data-icon="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg data-icon="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+        <a class="lang-link" href="en/" hreflang="en">English</a>
+        <a class="header-cta" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.2/OcelotShift-0.1.2-macOS-arm64.dmg">
+          下载 <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================================================================
+       Hero / Opening Forest Stage
+       ================================================================== -->
+  <section class="opening" id="top">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span>本地优先 Markdown 资料库 · 内置 Pi 智能体 · macOS Apple Silicon</span>
+          </div>
+          <h1>把资料交给 Agent，<br>把判断与知识留在本地。</h1>
+          <p>OcelotShift 是为深度研究、科学写作与长周期任务打造的原生桌面工作台。在同一扇窗口里读 PDF 与 Markdown、用本地混合检索追踪证据、让 Agent 起草 Wiki 或整本书稿，并在审阅每一处差异后才写入磁盘。</p>
+        </div>
+
+        <div class="hero-download">
+          <div class="cta-group">
+            <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.2/OcelotShift-0.1.2-macOS-arm64.dmg">
+              <span>下载 macOS 版</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a class="cta-secondary" href="https://github.com/YeeZC/ocelot-shift-releases/releases">
+              <span>版本与校验</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="download-meta">
+            Apple Silicon (arm64) · <span data-version>v0.1.2</span> · 纯本地文件夹，零云端锁定
+          </div>
+        </div>
+      </div>
+
+      <!-- Real macOS App Showcase -->
+      <div class="stage" aria-label="工作台实景展示">
+        <div class="stage-toolbar">
+          <div class="stage-tabs" role="group" aria-label="切换实景画面">
+            <button type="button" data-shot="workbench" data-title="OcelotShift — Books / 考研数学一·练习册 / 05-无穷级数与傅里叶级数.md" aria-pressed="true">完整三栏工作台</button>
+            <button type="button" data-shot="book" data-title="OcelotShift — 结构化书稿与 YAML 笔记属性" aria-pressed="false">书稿与属性面板</button>
+            <button type="button" data-shot="conversation" data-title="OcelotShift — 内置 Agent 数学推导与上下文统计" aria-pressed="false">Agent 对话与公式</button>
+          </div>
+          <span class="stage-hint">macOS 真实运行画面 · 点击截图可放大检视细节</span>
+        </div>
+
+        <div class="window-frame">
+          <div class="window-chrome">
+            <img src="./ocelot.svg" alt="" width="16" height="16">
+            <div class="window-title" data-window-title>OcelotShift — Books / 考研数学一·练习册 / 05-无穷级数与傅里叶级数.md</div>
+            <span class="window-zoom">macOS · Live Capture</span>
+          </div>
+
+          <figure data-frame="workbench">
+            <a class="zoom" href="./media/workbench.png" aria-label="放大查看完整三栏工作台截图">
+              <img src="./media/workbench.png" width="2558" height="1678" alt="OcelotShift macOS 三栏工作台：左侧为目录树与导航栏，中间打开带 YAML 属性和浮动大纲的数学章节，右侧是支持 KaTeX 渲染、思考过程与语音输入的 Agent 对话。" loading="eager">
+            </a>
+            <figcaption>
+              <span>左栏多级书稿与 Wiki 树 · 中栏 YAML 笔记属性与浮动大纲 · 右栏 Agent 推理、KaTeX 公式、Token 缓存监控与语音输入</span>
+              <a class="zoom" href="./media/workbench.png">查看大图 ↗</a>
+            </figcaption>
+          </figure>
+
+          <figure data-frame="book" hidden>
+            <a class="zoom" href="./media/book.png" aria-label="放大查看书稿与笔记属性截图">
+              <img src="./media/book.png" width="1655" height="1460" alt="本地 Markdown 书稿中的 YAML front matter 属性视图，展示章节编号、已完成小节标签和生成状态。" loading="lazy">
+            </a>
+            <figcaption>
+              <span>原地可视化编辑 YAML Front Matter 属性，跟踪 `/book` 分章撰写进度，所有内容均以标准 `.md` 落盘</span>
+              <a class="zoom" href="./media/book.png">查看大图 ↗</a>
+            </figcaption>
+          </figure>
+
+          <figure data-frame="conversation" hidden>
+            <a class="zoom" href="./media/conversation.png" aria-label="放大查看 Agent 对话与公式渲染截图">
+              <img src="./media/conversation.png" width="870" height="1580" alt="右侧 Agent 面板逐条审校导数推导过程，展示思考耗时、KaTeX 数学公式、缓存命中率与 Auto·Ocelot 模型路由。" loading="lazy">
+            </a>
+            <figcaption>
+              <span>流式 Markdown 与 KaTeX 渲染、折叠思考过程、Auto 模型路由（快速/均衡/深度）与实时 Token/缓存用量</span>
+              <a class="zoom" href="./media/conversation.png">查看大图 ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================
+       4 Architectural Guarantees Strip
+       ================================================================== -->
+  <section class="pillars" aria-label="核心设计原则">
+    <div class="container pillars-grid">
+      <div class="pillar">
+        <span class="pillar-num">01 / LOCAL VAULT</span>
+        <h3>纯本地 Markdown 仓库</h3>
+        <p>直接打开任意文件夹或现有 Obsidian Vault。不建封闭数据库，文件永远以标准 `.md` 与原样 PDF 留在你的磁盘上。</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">02 / REVIEW FIRST</span>
+        <h3>审阅优先，拒绝静默覆盖</h3>
+        <p>Agent 新建与改写全部先生成私有待审草稿，在主编辑区直接以富文本 Diff 呈现；带并发版本校验，采纳后才写入。</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">03 / HYBRID SEARCH</span>
+        <h3>离线混合检索与本地重排</h3>
+        <p>SQLite FTS5 全文索引叠加本地语义向量，可选 Apple Silicon Metal 加速的 Qwen3-Reranker-0.6B 本地重排。</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">04 / DURABLE AGENT</span>
+        <h3>可恢复的持久化后台任务</h3>
+        <p>基于 Pi Durable 执行引擎：长程 Wiki 编纂、`/book` 分章写书与定时 AI 待办在等待审批或重启后均可从断点继续。</p>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- ==================================================================
+         Section 1: Research, PDF & Knowledge Graph
+         ================================================================== -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Research · PDF · Knowledge Graph</span>
+            <h2>从零散资料到可回溯的知识网络。</h2>
+          </div>
+          <p>收集网页与论文、在本地阅读批注、混合检索并沿着双向链接追踪上下文——让笔记里的每一条结论都能一键回到原始出处。</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Offline PDF Reader & Precision Citation -->
+          <article class="bento-card span-7 reveal">
+            <div>
+              <span class="bento-tag">OFFLINE PDF READER</span>
+              <h3>离线 PDF 阅读器与精确页码引用</h3>
+              <p>内置原生 PDF 阅读体验，支持分页缩放、全文搜索、多色选区高亮与阅读位置记忆。一键复制带页码与选区坐标的引用放进笔记，日后点击即可直达原页高亮处；PDF 原文件保持一字不改，配套批注自动隐藏管理。</p>
+              <ul class="spec-list">
+                <li>不修改原 PDF 文件</li>
+                <li>多色选区高亮</li>
+                <li>双向链接与图谱联动</li>
+                <li>Agent 按页检索与阅读</li>
+              </ul>
+            </div>
+
+            <div class="mini-ui pdf-mock" aria-hidden="true">
+              <div class="pdf-page">
+                <div class="pdf-page-head">
+                  <span>attention-is-all-you-need.pdf</span>
+                  <span>p. 4 / 15</span>
+                </div>
+                <p style="font-size:12.5px;line-height:1.65;color:var(--muted);">
+                  Instead of performing a single attention function with d_model-dimensional keys, values and queries, we found it beneficial to
+                  <span class="pdf-highlight">linearly project the queries, keys and values h times</span>
+                  with different, learned linear projections...
+                </p>
+              </div>
+              <div class="pdf-citation-card">
+                <span class="cite-pill">PDF 引用 · p.4 §3.2.2</span>
+                <p style="font-size:12.5px;color:var(--ink);margin:10px 0;">
+                  “多头注意力通过并行投影让模型同时关注不同表示子空间。”<span class="footnote-sup">1</span>
+                </p>
+                <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent);">
+                  → 点击定位至 p.4 黄色高亮选区
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Local Hybrid Search & Reranking -->
+          <article class="bento-card span-5 reveal">
+            <div>
+              <span class="bento-tag">SQLITE FTS5 + LOCAL RERANK</span>
+              <h3>混合检索、结构化筛选与本地重排</h3>
+              <p>双击 <kbd style="font-family:var(--font-mono);padding:1px 5px;border-radius:4px;border:1px solid var(--line-strong);font-size:12px;">Shift</kbd> 随时唤起全仓检索。支持中英文分词、本地语义向量与可选 Qwen3-Reranker-0.6B-Q8 精排，并用 <code>$</code> 语法按路径、标签、任务和属性精准过滤。</p>
+            </div>
+
+            <div class="mini-ui" aria-hidden="true">
+              <div class="search-mock-bar">
+                <span class="search-chip">$path:wiki/</span>
+                <span class="search-chip">$tag:paper</span>
+                <span>注意力机制 复杂度</span>
+              </div>
+              <div class="search-result">
+                <div>
+                  <strong style="font-size:12.5px;color:var(--ink-strong);">wiki/ml/concept/多头注意力.md</strong>
+                  <div style="font-size:11.5px;color:var(--muted);">语义命中 · Qwen3-Reranker 已精排</div>
+                </div>
+                <span class="score-badge">0.94</span>
+              </div>
+              <div class="search-result">
+                <div>
+                  <strong style="font-size:12.5px;color:var(--ink-strong);">sources/transformer-notes.md</strong>
+                  <div style="font-size:11.5px;color:var(--muted);">全文命中 · 含 3 条 PDF 引用</div>
+                </div>
+                <span class="score-badge">0.89</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Inbox & Web Snapshot -->
+          <article class="bento-card span-5 reveal">
+            <div>
+              <span class="bento-tag">INBOX · 收件站</span>
+              <h3>网页快照与 PDF 统一入库</h3>
+              <p>把公开网页文章或 PDF 论文直接收入本地收件站，在本地完成解析与正文提取。由你挑选哪些原始素材交给 Agent 整理，再决定是沉淀为普通笔记还是编纂进结构化 Wiki。</p>
+              <ul class="spec-list">
+                <li>公开网页快照</li>
+                <li>本地 PDF 解析</li>
+                <li>按需送入 Wiki 编纂</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Knowledge Graph & Backlinks -->
+          <article class="bento-card span-7 reveal">
+            <div>
+              <span class="bento-tag">KNOWLEDGE GRAPH &amp; WIKILINKS</span>
+              <h3>关系图谱、入链与出链</h3>
+              <p>同时解析标准 Markdown 链接、<code>[[路径#标题|别名]]</code> Wiki 链接与 PDF 引用。支持全局与局部邻接深度视图、自定义颜色分组、孤立节点过滤和后台增量监听，让隐含的知识关联一目了然。</p>
+            </div>
+            <svg class="plot-preview" viewBox="0 0 640 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="关系图谱示意：笔记、PDF 来源与 Wiki 概念页之间的双向连接">
+              <g stroke="currentColor" stroke-opacity="0.18" stroke-width="1.5">
+                <line x1="110" y1="88" x2="255" y2="55"/>
+                <line x1="110" y1="88" x2="255" y2="122"/>
+                <line x1="255" y1="55" x2="410" y2="82"/>
+                <line x1="255" y1="122" x2="410" y2="82"/>
+                <line x1="410" y1="82" x2="545" y2="48"/>
+                <line x1="410" y1="82" x2="538" y2="128"/>
+                <line x1="255" y1="55" x2="255" y2="122" stroke-dasharray="4 4"/>
+              </g>
+              <g font-family="var(--font-mono)" font-size="11" fill="currentColor">
+                <circle cx="110" cy="88" r="10" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="2"/>
+                <text x="110" y="114" text-anchor="middle" opacity="0.8">paper.pdf</text>
+
+                <circle cx="255" cy="55" r="8" fill="var(--accent)" fill-opacity="0.85"/>
+                <text x="255" y="37" text-anchor="middle" opacity="0.85">source / 来源卡</text>
+
+                <circle cx="255" cy="122" r="7" fill="currentColor" fill-opacity="0.45"/>
+                <text x="255" y="145" text-anchor="middle" opacity="0.72">field-note.md</text>
+
+                <circle cx="410" cy="82" r="13" fill="var(--accent)"/>
+                <text x="410" y="112" text-anchor="middle" font-weight="600">wiki / 综合页</text>
+
+                <circle cx="545" cy="48" r="7" fill="var(--accent)" fill-opacity="0.65"/>
+                <text x="545" y="31" text-anchor="middle" opacity="0.78">concept / 概念</text>
+
+                <circle cx="538" cy="128" r="7" fill="currentColor" fill-opacity="0.4"/>
+                <text x="538" y="151" text-anchor="middle" opacity="0.72">tasks / 验证清单</text>
+              </g>
+            </svg>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 2: Scientific Markdown Editor (@serval/editor-kit)
+         ================================================================== -->
+    <section class="section" id="editor">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Rich Scientific Editor</span>
+            <h2>写论文、推公式、画函数图，全在同一份 Markdown 里。</h2>
+          </div>
+          <p>基于自研 <code>@serval/editor-kit</code>，把交互式数学绘图、科学分子结构、KaTeX 公式、Mermaid 图表、YAML 属性和内联 AI 魔杖融为流畅的本地写作体验。</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- MathPlot & Science Drawing -->
+          <article class="bento-card span-6 reveal">
+            <div>
+              <span class="bento-tag">MATHPLOT &amp; SCIENCE DRAWING</span>
+              <h3>交互式数学绘图与科学图块</h3>
+              <p>使用标准 Markdown 围栏即可渲染函数曲线、平面几何、凸多面体截面、向量箭头、散点与热图；更原生支持 <strong>SMILES 手性分子结构</strong>（并排对照与背面视图）、<strong>Newick 进化树</strong>与 <strong>Mermaid 流程图</strong>。图块配色即时跟随明暗主题与所选强调色，点击图块魔杖还能用自然语言让 AI 直接改图。</p>
+              <ul class="spec-list">
+                <li>MathPlot v1 交互图</li>
+                <li>SMILES 化学分子</li>
+                <li>Newick 进化树</li>
+                <li>Mermaid 图表</li>
+                <li>图块内联 AI 魔杖</li>
+              </ul>
+            </div>
+
+            <svg class="plot-preview" viewBox="0 0 560 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MathPlot 交互数学函数曲线示意图">
+              <!-- Grid -->
+              <g stroke="currentColor" stroke-opacity="0.08" stroke-width="1">
+                <line x1="40" y1="35" x2="520" y2="35"/>
+                <line x1="40" y1="75" x2="520" y2="75"/>
+                <line x1="40" y1="115" x2="520" y2="115"/>
+                <line x1="40" y1="155" x2="520" y2="155"/>
+                <line x1="120" y1="20" x2="120" y2="170"/>
+                <line x1="220" y1="20" x2="220" y2="170"/>
+                <line x1="320" y1="20" x2="320" y2="170"/>
+                <line x1="420" y1="20" x2="420" y2="170"/>
+              </g>
+              <!-- Axes -->
+              <g stroke="currentColor" stroke-opacity="0.32" stroke-width="1.2">
+                <line x1="40" y1="115" x2="525" y2="115"/>
+                <line x1="120" y1="18" x2="120" y2="172"/>
+              </g>
+              <!-- Curve f(x) = ln(x) - ax -->
+              <path d="M126 168 C142 105, 178 52, 232 48 C295 44, 385 88, 510 148" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- Tangent at extremum -->
+              <line x1="170" y1="48" x2="294" y2="48" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="5 4"/>
+              <circle cx="232" cy="48" r="5" fill="var(--accent)"/>
+              <g font-family="var(--font-mono)" font-size="11.5" fill="currentColor">
+                <text x="242" y="39" fill="var(--accent)" font-weight="600">x = 1/a (极大值)</text>
+                <text x="415" y="102" opacity="0.72">f(x) = ln x − ax</text>
+                <text x="458" y="34" opacity="0.45">```plot</text>
+              </g>
+            </svg>
+          </article>
+
+          <!-- Writing Workbench Details -->
+          <article class="bento-card span-6 reveal">
+            <div>
+              <span class="bento-tag">MULTITAB · KATEX · VOICE</span>
+              <h3>为长文与精密思考打磨的编辑细节</h3>
+              <p>多标签页独立前进后退历史、固定在正文右侧的极简浮动大纲、YAML 属性原地编辑、脚注 <code>[^1]</code> 双向跳转，以及按中英文语言分词计算的实时字数统计。</p>
+            </div>
+
+            <div class="sdk-list">
+              <div class="sdk-item">
+                <h4>划词 AI 修改与公式精校</h4>
+                <p>选中任意段落或数学公式即可直接发起 AI 问答或改写，实时预览 KaTeX 候选结果并一键采纳或撤销；支持将划词讨论无缝延续到右侧 Agent 侧栏。</p>
+              </div>
+              <div class="sdk-item">
+                <h4>离线语音输入</h4>
+                <p>在 Agent 对话框和内联 AI 修改框中内置语音输入入口，实时展示波形并填入指令，边读资料边口述思路更自然。</p>
+              </div>
+              <div class="sdk-item">
+                <h4>防冲突自动保存</h4>
+                <p>后台自动保存绝不覆盖输入中的草稿；检测到外部程序修改了文件时保留草稿并提醒核对，杜绝意外丢稿。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 3: Interactive Walkthrough (Source -> Wiki Diff -> Task)
+         ================================================================== -->
+    <section class="section" id="walkthrough">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Interactive Walkthrough · 示例工作流</span>
+            <h2>亲手体验：从一页笔记，到审阅 Wiki 与派发任务。</h2>
+          </div>
+          <p>OcelotShift 的核心原则是「证据可追溯、修改先审阅」。下面以一组示例数据，模拟你在同一工作台里完成研究闭环的三个步骤。</p>
+        </div>
+
+        <div class="walkthrough-shell reveal" aria-label="交互式研究闭环演示">
+          <div class="walkthrough-bar">
+            <div class="walkthrough-title">
+              <strong>示例工作区 / 林荫路观测</strong>
+              <span>Illustrative Demo</span>
+            </div>
+            <div class="walkthrough-steps" role="group" aria-label="选择演示步骤">
+              <button type="button" data-scene="0" aria-pressed="true"><span class="step-badge">01</span> 阅读原文</button>
+              <button type="button" data-scene="1" aria-pressed="false"><span class="step-badge">02</span> 审阅 Wiki 差异</button>
+              <button type="button" data-scene="2" aria-pressed="false"><span class="step-badge">03</span> 后台任务跟进</button>
+            </div>
+          </div>
+
+          <!-- Scene 0: Source -->
+          <div class="scene-grid" data-panel="0">
+            <article class="scene-doc">
+              <span class="doc-breadcrumb">资料 / 现场记录.md</span>
+              <h3>午后的两段路</h3>
+              <span class="doc-meta">观测笔记 · 6 月 12 日 · YAML front matter 已保留</span>
+              <p>从车站走到图书馆，有两条长度相近的路。今天沿两条路各走一次，记录体感与路面情况。</p>
+              <blockquote>梧桐路连续三段街区都有树荫。广场路只有入口处有遮挡，中段需要穿过一片露天广场。</blockquote>
+              <p style="font-size:13.5px;color:var(--muted);">你可以直接把这篇原始记录引用给右侧 Agent，让它严格依据证据判断是否足以更新知识页。</p>
+            </article>
+            <aside class="scene-agent">
+              <div>
+                <div class="agent-header">
+                  <span class="agent-id"><img src="./ocelot.svg" alt="" width="22" height="22"> Ocelot Agent</span>
+                  <span class="agent-model-tag">Auto · Balanced</span>
+                </div>
+                <div class="user-bubble">整理这次观察，可以得出什么结论？</div>
+                <div class="tool-trace">✓ 已读取 资料/现场记录.md · 校验版本 rev:a4f2</div>
+                <p class="agent-reply">这份记录支持比较两条路的<strong>遮阴连续性</strong><span class="footnote-sup">1</span>。但原文中没有测温数据，尚不能推断两条路的实际温差。</p>
+              </div>
+              <button class="agent-next" type="button" data-open="1">下一步：审阅 Wiki 提案 →</button>
+            </aside>
+          </div>
+
+          <!-- Scene 1: Wiki Review -->
+          <div class="scene-grid" data-panel="1" hidden>
+            <article class="scene-doc">
+              <span class="doc-breadcrumb">wiki / 城市步行 / 综合 / 路线比较.md</span>
+              <h3>步行路线的遮阴</h3>
+              <span class="doc-meta">主编辑区只读审阅视图 · 来源版本已校验</span>
+              <p>Agent 已先检索现有 Wiki 页面，提出如下精确修订，并自动关联原始来源：</p>
+              <div class="diff-box">
+                <del>− 梧桐路比广场路更凉快。</del>
+                <ins>+ 梧桐路连续三个街区有树荫覆盖；广场路仅入口处有遮挡，中段暴露在露天阳光下。[^1]</ins>
+              </div>
+              <div class="diff-actions">
+                <button class="btn-accept" type="button" data-accept-diff data-state="pending" data-label-pending="采纳并写入 Wiki" data-label-accepted="已采纳写入 ✓（点击撤销演示）">采纳并写入 Wiki</button>
+                <button class="btn-source" type="button" data-open="0">[^1] 来源：现场记录.md ↗</button>
+              </div>
+              <div class="accepted-banner" data-accepted-banner hidden>
+                ✓ 已通过 Vault 版本校验并写入 wiki/城市步行/综合/路线比较.md，私有待审草稿已自动清理。
+              </div>
+            </article>
+            <aside class="scene-agent">
+              <div>
+                <div class="agent-header">
+                  <span class="agent-id"><img src="./ocelot.svg" alt="" width="22" height="22"> Ocelot Agent</span>
+                  <span class="agent-model-tag">/wiki 技能已加载</span>
+                </div>
+                <div class="user-bubble">把结论补进路线比较页。</div>
+                <div class="tool-trace">✓ 生成待审草稿 .ocelot-shift/drafts/8c1e…md (+1 −1)</div>
+                <p class="agent-reply">已修正无测温依据的旧表述，并附上 <code>[^1]</code> 原文引用。你可以直接在左侧主区点击采纳、继续修改或放弃。</p>
+              </div>
+              <button class="agent-next" type="button" data-open="2">下一步：派发后续任务 →</button>
+            </aside>
+          </div>
+
+          <!-- Scene 2: Durable Tasks -->
+          <div class="scene-grid" data-panel="2" hidden>
+            <article class="scene-doc">
+              <span class="doc-breadcrumb">tasks / 观测计划 · Pi Durable</span>
+              <h3>下一次怎么补充温度证据？</h3>
+              <span class="doc-meta">AI 待办 · 支持列表 / 看板 / 周月日历拖动排期</span>
+              <p>把缺失证据的复测准备转交给 AI 任务，Agent 在后台生成记录模板并等待你的最终确认：</p>
+              <ul class="task-list">
+                <li>
+                  <span class="task-check done" aria-hidden="true">✓</span>
+                  <span><strong>已起草复测记录表：</strong>包含时间、路段、遮阴比例与实测气温字段，已放入待审队列。</span>
+                </li>
+                <li>
+                  <span class="task-check" aria-hidden="true"></span>
+                  <span><strong>实地采样（人工待办）：</strong>于晴天 13:00–14:00 沿两条路线同步采样，回来后交给 Agent 汇总。</span>
+                </li>
+              </ul>
+            </article>
+            <aside class="scene-agent">
+              <div>
+                <div class="agent-header">
+                  <span class="agent-id"><img src="./ocelot.svg" alt="" width="22" height="22"> Ocelot Agent</span>
+                  <span class="agent-model-tag">/tasks · 后台顺序队列</span>
+                </div>
+                <div class="user-bubble">根据缺失的证据，准备复测清单并排到本周六。</div>
+                <div class="tool-trace">✓ 任务已排期 · 等待用户采纳成果后标记完成</div>
+                <p class="agent-reply">清单草稿已就绪。OcelotShift 不会把模型回答自动当作任务成功——只有你确认采纳后，成果才会落盘并勾选完成。</p>
+              </div>
+              <button class="agent-next" type="button" data-open="0">回到第一步：阅读原文 ↺</button>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 4: Agent, Built-in Skills & @ocelot/sdk
+         ================================================================== -->
+    <section class="section" id="agent">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Built-in Pi Agent · Skills · @ocelot/sdk</span>
+            <h2>你定方向，Agent 与子代理在护栏内持续推进。</h2>
+          </div>
+          <p>接入你自己的模型供应商，在运行中随时补充引导或排队指令；借助模块化斜杠技能与 <code>@ocelot/sdk</code>，完成从单篇写作到全书编排的复杂工作流。</p>
+        </div>
+
+        <div class="skills-layout reveal">
+          <!-- Interactive Slash Skills Explorer -->
+          <div>
+            <p style="font-size:14px;color:var(--muted);margin-bottom:12px;">在 Agent 输入框键入 <code>/</code> 即可按需加载内置技能，点击下方技能查看工作方式：</p>
+            <div class="skill-pills" role="group" aria-label="选择内置技能">
+              <button class="skill-pill" type="button" data-skill-btn="wiki" aria-pressed="true">/wiki</button>
+              <button class="skill-pill" type="button" data-skill-btn="book" aria-pressed="false">/book</button>
+              <button class="skill-pill" type="button" data-skill-btn="tasks" aria-pressed="false">/tasks</button>
+              <button class="skill-pill" type="button" data-skill-btn="math-plot" aria-pressed="false">/math-plot</button>
+              <button class="skill-pill" type="button" data-skill-btn="science" aria-pressed="false">/science-drawing</button>
+              <button class="skill-pill" type="button" data-skill-btn="init" aria-pressed="false">/init</button>
+            </div>
+
+            <div class="skill-panel" data-skill-panel="wiki">
+              <div class="skill-panel-head">
+                <span class="skill-cmd">/wiki · 知识库编纂与维护</span>
+                <span class="skill-badge">审阅发布</span>
+              </div>
+              <p>按「盘点 → 提取 → 规划 → 撰写 → 验收」推进全仓或单篇资料编纂，自动归类至 <code>wiki/主题/{来源,概念,实体,综合,决策}</code>，写入前逐项校验来源版本并保留 <code>[^1]</code> 脚注。</p>
+              <div class="skill-example">/wiki 把收件站里这 3 篇关于稀疏注意力的论文整理进 wiki/ml/，先检查已有概念页避免重复。</div>
+            </div>
+
+            <div class="skill-panel" data-skill-panel="book" hidden>
+              <div class="skill-panel-head">
+                <span class="skill-cmd">/book · 全书编排与分章子代理撰写</span>
+                <span class="skill-badge">Pi Durable</span>
+              </div>
+              <p>先与你确认全书大纲与章节结构；批准后按章节分派独立子 Agent 在后台持续撰写与核验，记录每章 <code>completed_sections</code> 状态，支持中断续写与逐章人工审阅。</p>
+              <div class="skill-example">/book 面向机器学习工程师写一本线性代数直觉入门，先给出 8 章大纲让我审批。</div>
+            </div>
+
+            <div class="skill-panel" data-skill-panel="tasks" hidden>
+              <div class="skill-panel-head">
+                <span class="skill-cmd">/tasks · 任务提取与 AI 委派</span>
+                <span class="skill-badge">列表 / 看板 / 日历</span>
+              </div>
+              <p>从会议记录或研究笔记中提取可执行待办，支持周/月日历按 5 分钟精度拖动排期。任意普通任务可一键转交 AI 在后台执行，遇到需要决策处暂停等待人工回复。</p>
+              <div class="skill-example">/tasks 整理本周实验笔记里的待验证假设，拆成待办并把文献调研项委派给 AI。</div>
+            </div>
+
+            <div class="skill-panel" data-skill-panel="math-plot" hidden>
+              <div class="skill-panel-head">
+                <span class="skill-cmd">/math-plot · 交互式数学绘图</span>
+                <span class="skill-badge">plot v1 协议</span>
+              </div>
+              <p>按题意直接生成平面几何、函数曲线、向量箭头、残差线、凸多面体截面或矩形热图的 <code>```plot</code> 代码块，在笔记与 Agent 回复中即时渲染为矢量图形。</p>
+              <div class="skill-example">/math-plot 画出 f(x) = ln(x) - ax 在 a = 0.5, 1, 2 时的曲线并标出极值点与切线。</div>
+            </div>
+
+            <div class="skill-panel" data-skill-panel="science" hidden>
+              <div class="skill-panel-head">
+                <span class="skill-cmd">/science-drawing · 化学分子与进化树</span>
+                <span class="skill-badge">SMILES · Newick</span>
+              </div>
+              <p>面向化学与生物研究：生成 SMILES 手性分子（支持并排对照与背面视图）及按累计枝长标值的 Newick 进化树，同样支持图块内联 AI 魔杖迭代修改。</p>
+              <div class="skill-example">/science-drawing 对比 (R)- 和 (S)-乳酸的 SMILES 手性构型，并附上简要立体化学说明。</div>
+            </div>
+
+            <div class="skill-panel" data-skill-panel="init" hidden>
+              <div class="skill-panel-head">
+                <span class="skill-cmd">/init · 生成仓库专属约定</span>
+                <span class="skill-badge">AGENTS.md</span>
+              </div>
+              <p>根据当前 Vault 的研究方向或写作风格，在根目录生成 <code>AGENTS.md</code>。后续每轮 Agent 执行前会自动读取该约定（上限 32 KiB），不扩大权限也不扫描父目录。</p>
+              <div class="skill-example">/init 这是一个金融研究仓库，所有结论必须注明财报年份与页码，默认使用中文简体。</div>
+            </div>
+          </div>
+
+          <!-- Agent Capabilities & SDK -->
+          <div class="sdk-list">
+            <div class="sdk-item">
+              <h4>自有模型与 Auto 三档路由</h4>
+              <p>支持主流供应商 OAuth 与 OpenAI / Anthropic 兼容接口，配置独立隔离保存在 <code>~/.ocelot-shift/agent</code>。可为 Auto 模式分别指定<strong>快速、均衡、深度</strong>三档模型及思考强度，实时显示 Tokens、缓存命中率与 TPS。</p>
+            </div>
+            <div class="sdk-item">
+              <h4>运行中引导、排队与父子代理协作</h4>
+              <p>Agent 运行时，按 <kbd style="font-family:var(--font-mono);padding:1px 5px;border-radius:4px;border:1px solid var(--line-strong);font-size:12px;">Enter</kbd> 将下一条要求排队，或用 <kbd style="font-family:var(--font-mono);padding:1px 5px;border-radius:4px;border:1px solid var(--line-strong);font-size:12px;">⌘ Enter</kbd> 立即中途引导。主 Agent 可拆分子任务给子 Agent 并实时回传进度。</p>
+            </div>
+            <div class="sdk-item">
+              <h4>通过 <code>@ocelot/sdk</code> 安全操作工作台</h4>
+              <p>内置 Agent 通过类型化 <code>@ocelot/sdk</code> 搜索文档、读取大纲与双向链接、打开标签页、操作任务与查询后台进度；文件删除等敏感操作强制走宿主确认与系统垃圾箱，无法被 shell 命令绕过。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9 Curated Native Palettes Interactive Bar -->
+        <div class="palette-band reveal">
+          <div class="palette-copy">
+            <h4>9 套原生强调色卡 · 明暗自适应</h4>
+            <p>OcelotShift 内置 9 组精选强调色（同时支持明亮、暗黑与跟随系统）。点击下方色卡，即可在当前页面预览配色气质：</p>
+          </div>
+          <div class="palette-swatches" role="group" aria-label="预览应用强调色">
+            <button class="swatch-btn" type="button" data-palette="ocelot" aria-pressed="true"><span class="swatch-dot" style="background:#097322"></span>Ocelot 绿</button>
+            <button class="swatch-btn" type="button" data-palette="github" aria-pressed="false"><span class="swatch-dot" style="background:#0969da"></span>GitHub</button>
+            <button class="swatch-btn" type="button" data-palette="tokyo" aria-pressed="false"><span class="swatch-dot" style="background:#3d59a1"></span>Tokyo Night</button>
+            <button class="swatch-btn" type="button" data-palette="onedark" aria-pressed="false"><span class="swatch-dot" style="background:#4078f2"></span>One Dark</button>
+            <button class="swatch-btn" type="button" data-palette="dracula" aria-pressed="false"><span class="swatch-dot" style="background:#7c3aed"></span>Dracula</button>
+            <button class="swatch-btn" type="button" data-palette="catppuccin" aria-pressed="false"><span class="swatch-dot" style="background:#8839ef"></span>Catppuccin</button>
+            <button class="swatch-btn" type="button" data-palette="everforest" aria-pressed="false"><span class="swatch-dot" style="background:#3a94c5"></span>Everforest</button>
+            <button class="swatch-btn" type="button" data-palette="gruvbox" aria-pressed="false"><span class="swatch-dot" style="background:#b57614"></span>Gruvbox</button>
+            <button class="swatch-btn" type="button" data-palette="rosepine" aria-pressed="false"><span class="swatch-dot" style="background:#b4637a"></span>Rosé Pine</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 5: Local-First & Security Boundaries
+         ================================================================== -->
+    <section class="section" id="local-first">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Local-First &amp; Transparent Boundaries</span>
+            <h2>数据归你掌控，权限边界清晰可见。</h2>
+          </div>
+          <p>我们明确区分「留在你本机磁盘的文件与索引」和「按你配置发往模型或网页工具的请求」，不做黑盒云同步，也不擅自越权操作。</p>
+        </div>
+
+        <div class="trust-grid reveal">
+          <div class="trust-col">
+            <h3>留在你的本机磁盘</h3>
+            <ul>
+              <li><strong>笔记与书稿：</strong>直接以标准 Markdown (<code>.md</code>) 存放在你的 Vault 文件夹内，随时可用任何编辑器或 Git 管理。</li>
+              <li><strong>PDF 与批注：</strong>PDF 原件保持原样，选区高亮与笔记引用单独管理，不破坏原始文件校验值。</li>
+              <li><strong>索引与检索模型：</strong>SQLite FTS5、本地语义向量与可选 Qwen3-Reranker 全部在本机运行与缓存。</li>
+              <li><strong>会话与待审草稿：</strong>按仓库持久化于 <code>.ocelot-shift/</code>，切换仓库自动隔离恢复。</li>
+            </ul>
+          </div>
+
+          <div class="trust-col">
+            <h3>明确的权限与网络边界</h3>
+            <ul>
+              <li><strong>Vault 沙箱约束：</strong>Bash 与子进程的文件访问严格限定在当前 Vault 内；会话附加的外部文件仅只读可用。</li>
+              <li><strong>三级命令审批：</strong>会话可按需选择「请求批准 / 帮我批准 / 完全访问」，也可一键关闭命令执行权限。</li>
+              <li><strong>删除安全护栏：</strong>AI 删除文件必须经 <code>@ocelot/sdk</code> 走宿主确认与系统废纸篓，命令层自动拦截直接删除。</li>
+              <li><strong>按需联网：</strong>仅在你配置在线模型供应商或主动使用网页抓取/搜索工具时发起网络请求。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 6: FAQ & Installation
+         ================================================================== -->
+    <section class="section" id="faq">
+      <div class="container faq-layout reveal">
+        <div>
+          <span class="eyebrow">FAQ &amp; Installation</span>
+          <h2 style="font-size:clamp(28px,3.2vw,42px);line-height:1.14;letter-spacing:-0.032em;color:var(--ink-strong);">关于工作台与安装</h2>
+          <p style="margin-top:14px;color:var(--muted);font-size:15.5px;">目前提供 macOS Apple Silicon 原生安装包，完整版本记录与 SHA-256 校验摘要托管于 GitHub Releases。</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>如何在 Mac 上安装 OcelotShift？</summary>
+            <p>下载适用于 Apple Silicon 的 <code>.dmg</code> 安装包，打开并将 <code>OcelotShift.app</code> 拖入「应用程序」文件夹。当前 <span data-version>v0.1.2</span> 使用 ad-hoc 签名，尚未经过 Apple 公证；首次打开若系统提示来源未验证，可在「应用程序」中右键点击应用选择「打开」，或在「系统设置 → 隐私与安全性」中允许运行。GitHub Releases 页面提供完整校验摘要。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>可以直接打开我现有的 Obsidian Vault 或笔记文件夹吗？</summary>
+            <p>可以。OcelotShift 无需导入或格式迁移，直接打开任意本地文件夹即可作为 Vault 使用，支持 <code>[[Wiki 链接]]</code>、YAML Front Matter 和多级目录，并且不会修改你原有的文档内容。从仓库列表移除登记也绝不会删除磁盘文件。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>内置 Agent 需要单独安装 CLI 或订阅官方账号吗？</summary>
+            <p>不需要。应用已内置 Pi / Bun Agent 运行时，你只需在「设置 → 核心插件 → 智能体」中配置自己的模型供应商（支持 OAuth 登录或填写 OpenAI / Anthropic 兼容 API Key），凭据与配置独立保存在 <code>~/.ocelot-shift/agent</code>。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>是否支持英文界面和快捷键自定义？</summary>
+            <p>完整支持简体中文、English 与跟随系统语言，以及明亮、暗黑与跟随系统外观。全部工作台命令均可在设置中自定义按键绑定并实时冲突检测。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================================================================
+       Closing Download Banner & Footer
+       ================================================================== -->
+  <section class="closing">
+    <div class="container closing-inner">
+      <div class="closing-copy">
+        <h2>把下一次研究，放进自己的本地工作台。</h2>
+        <p>下载 OcelotShift for macOS，打开任意文件夹，立刻开始与 Agent 一起阅读、绘图、编纂 Wiki。</p>
+      </div>
+      <div class="cta-group">
+        <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.2/OcelotShift-0.1.2-macOS-arm64.dmg">
+          <span>下载 macOS 版 (<span data-version>v0.1.2</span>)</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a class="cta-secondary" href="https://github.com/YeeZC/ocelot-shift-releases/releases">
+          <span>查看全部版本 ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./ocelot.svg" alt="" width="22" height="22">
+        <span>OcelotShift</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/YeeZC/ocelot-shift-releases/releases">版本记录与下载 ↗</a>
+        <a href="https://github.com/YeeZC/ocelot-shift-releases">GitHub 仓库 ↗</a>
+        <a href="en/" hreflang="en">English</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="viewer" aria-label="截图大图预览">
+    <form method="dialog">
+      <button type="submit" autofocus>关闭预览 ×</button>
+    </form>
+  </dialog>
+</body>
+</html>

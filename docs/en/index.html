@@ -1,13 +1,743 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>OcelotShift · Build a research wiki with your agent</title><meta name="description" content="Bring papers, web pages and field notes into a local vault. Work with an agent to trace sources, draft wiki pages and follow up on open questions."><link rel="icon" href="../ocelot.svg"><link rel="stylesheet" href="../site.css"><script defer src="../site.js"></script></head><body><!-- Impeccable 6d707364 | THESIS: the reviewed change is the proof. FIRST VIEWPORT: an ink-green field frames a real three-pane review with a compact headline and installer. PATH: inspect evidence, review, verify receipt, explore research and tasks. INTERACTION: select and enlarge an actual workspace capture. CONSTRAINTS: bilingual static Pages, sample data, system appearance, keyboard access. -->
-<div class="opening"><header><a class="brand" href="./"><img src="../ocelot.svg" alt="">OcelotShift</a><nav><a href="#research">Research</a><a href="#wiki">Wiki</a><a href="#agent">Agent</a><a href="../">中文</a></nav></header>
-<div id="top"><section class="lead"><div class="hero-copy"><h1>Research with an agent.<br>Keep the evidence.</h1><p>A local-first research workspace. Read a source, discuss it with your agent, and review each change to your wiki.</p></div><div class="download"><a class="cta" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.2/OcelotShift-0.1.2-macOS-arm64.dmg">Download for macOS <span aria-hidden="true">↓</span></a><small>macOS · Apple Silicon</small></div></section><section class="stage" aria-label="Workspace walkthrough"><div class="stage-head"><strong>Inside the workspace</strong><div class="shots"><button data-shot="workbench" aria-pressed="true">Workspace</button><button data-shot="book" aria-pressed="false">Book</button><button data-shot="conversation" aria-pressed="false">Agent</button></div></div><figure data-frame="workbench" ><a class="zoom" href="../media/workbench.png" aria-label="Full size · Workspace"><img src="../media/workbench.png" width="2558" height="1678" alt="A mathematics workbook open beside an ongoing discussion about derivatives." loading="eager"></a><figcaption><span>A mathematics workbook open beside an ongoing discussion about derivatives.</span><a class="zoom" href="../media/workbench.png">Full size ↗</a></figcaption></figure><figure data-frame="book" hidden><a class="zoom" href="../media/book.png" aria-label="Full size · Book"><img src="../media/book.png" width="1655" height="1460" alt="Chapters, completion status and section IDs stay with the local Markdown manuscript." loading="lazy"></a><figcaption><span>Chapters, completion status and section IDs stay with the local Markdown manuscript.</span><a class="zoom" href="../media/book.png">Full size ↗</a></figcaption></figure><figure data-frame="conversation" hidden><a class="zoom" href="../media/conversation.png" aria-label="Full size · Agent"><img src="../media/conversation.png" width="870" height="1580" alt="The agent works through the derivative and the conditions for an extremum." loading="lazy"></a><figcaption><span>The agent works through the derivative and the conditions for an extremum.</span><a class="zoom" href="../media/conversation.png">Full size ↗</a></figcaption></figure><p class="sample">OcelotShift running on macOS · Original Chinese workspace</p></section></div></div><main class="content"><section class="chapter" id="research"><div><small>Research & retrieval</small><h2>Give each claim a way back to its source.</h2><p>Start with the relevant passage, even when your sources span several files. Then decide what the evidence supports.</p></div><dl><div><dt>Inbox</dt><dd>Capture a public web page or import a text-based PDF. Parse it locally and choose which sources to send to the agent.</dd></div><div><dt>PDF reading</dt><dd>Copy a reference to a selected passage and follow it from your note back to the page and highlighted text.</dd></div><div><dt>Search and graph</dt><dd>Combine keyword and local semantic search with optional local reranking. Follow backlinks and the graph to explore related documents.</dd></div></dl></section><section class="chapter" id="wiki"><div><small>Wiki authoring</small><h2>Turn a reading session into a lasting wiki.</h2><p>Have the agent inspect existing pages before proposing an addition or opening a page for a new concept.</p></div><dl><div><dt>Organize evidence</dt><dd>Organize source notes, concepts, entities and syntheses. Keep each knowledge page linked to its underlying material.</dd></div><div><dt>Review changes</dt><dd>Compare a proposal with the current text. Edit, accept or decline it, and revisit conflicts if a source or target changes.</dd></div><div><dt>Cited answers</dt><dd>Ask the wiki a question. Follow superscript citations or the reference list to read a passage in context.</dd></div></dl></section><details class="practice"><summary>Try it: from a field note to a wiki proposal</summary><section class="demo" aria-label="Interactive example"><div class="bar"><strong>Example workspace / The shaded route</strong><div class="switch"><button aria-pressed="true" data-scene="0">Read source</button><button aria-pressed="false" data-scene="1">Review wiki</button><button aria-pressed="false" data-scene="2">Follow up</button></div></div><div class="scene" data-panel="0" >
-   <article><small>Sources / Field journal.md</small><h3>Two stretches at noon</h3><span class="meta">Field journal · June 12</span><p>Two routes of similar length connect the station and the library. Today I walked both and recorded the conditions underfoot.</p><blockquote>Plane trees shade three consecutive blocks. The square has shelter at its entrance, but the crossing itself is exposed.</blockquote></article>
-   <aside><strong><img src="../ocelot.svg" alt=""> Agent</strong><p class="bubble">What can we conclude from this walk?</p><p>The journal supports a comparison of continuous shade. It contains no temperature measurements.</p><button class="next" data-open="1">Review wiki →</button></aside></div><div class="scene" data-panel="1" hidden>
-   <article><small>Wiki / Route comparison.md</small><h3>Shade along the walk</h3><span class="meta">Wiki proposal</span><p>Keep the observation specific and attach the field journal as evidence.</p><div class="patch"><del>− Plane Tree Road is cooler.</del><ins>+ Three blocks on Plane Tree Road were shaded. The middle of the square route was exposed.</ins></div><button class="source" data-open="0">Source ¹　Field journal.md</button></article>
-   <aside><strong><img src="../ocelot.svg" alt=""> Agent</strong><p class="bubble">Add the finding to the route comparison.</p><p>One change is ready for review, with its source attached. Inspect the diff before accepting it.</p><button class="next" data-open="2">Follow up →</button></aside></div><div class="scene" data-panel="2" hidden>
-   <article><small>Tasks / Observation plan</small><h3>What should we test next?</h3><span class="meta">AI task · For review</span><p>Ask the agent to prepare a field sheet for sampling both routes during the same time window.</p><ul class="checklist"><li>Choose sampling points on both routes</li><li>Log time, street segment, shade and temperature. Keep route and weather notes for each walk.</li></ul></article>
-   <aside><strong><img src="../ocelot.svg" alt=""> Agent</strong><p class="bubble">Prepare a checklist for the missing evidence.</p><p>The checklist is ready for review. Field measurements stay on your list until you accept the outcome.</p><button class="next" data-open="0">Read source →</button></aside></div></section>
-</details><section class="chapter" id="agent"><div><small>Agent workspace</small><h2>Keep the work moving between turns.</h2><p>Research takes more than one turn. Keep the conversation and tool history, steer work in progress and step in when a decision is needed.</p></div><dl><div><dt>Models and delegation</dt><dd>Connect a model provider and adjust reasoning effort where supported. Delegate subquestions to subagents and follow progress in the conversation.</dd></div><div><dt>Steering and approvals</dt><dd>Steer a running turn or queue the next message. Handle command approvals, clarification requests and document reviews in the workspace.</dd></div><div><dt>Tasks and books</dt><dd>Plan in a list, board or calendar. Hand a task to AI, or approve a /book outline and let it draft chapters for review.</dd></div></dl></section>
-<section class="chapter faq"><div><h2>Workspace & installation</h2></div><div><details><summary>What can I do in the editor?</summary><p>Edit Markdown across tabs with properties, outlines, equations, Mermaid diagrams and footnotes. Select a passage or use a slash command to request an AI edit, then review the change.</p></details><details><summary>Where do files live, and what can a model see?</summary><p>Your vault is a local folder and notes are Markdown files. References, tool permissions and search scope determine what a model receives. Explicitly attached external files are read-only. Online providers and web tools use the network.</p></details><details><summary>What can the SDK do?</summary><p>The built-in agent uses @ocelot/sdk to search documents, read outlines and links, open tabs, manage tasks and inspect background progress. Host validation and approvals still apply.</p></details><details><summary>How do I install on a Mac?</summary><p>Download the Apple Silicon DMG, open it and drag OcelotShift into Applications. Version 0.1.2 is ad-hoc signed and has not been notarized by Apple. Release notes include the installer and checksums.</p></details></div></section></main>
-<dialog id="viewer"><form method="dialog"><button autofocus>Close image ×</button></form></dialog><footer><b>OcelotShift</b><a href="https://github.com/YeeZC/ocelot-shift-releases/releases">Release notes and downloads ↗</a></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>OcelotShift · Local-First Agent Research &amp; Knowledge Workbench</title>
+  <meta name="description" content="OcelotShift is a local-first macOS workbench for deep research, scientific writing, and task-driven agents. Markdown vaults, offline PDF citations, local hybrid search, reviewable wiki compilation, and durable background agents in one native app.">
+  <link rel="icon" href="../ocelot.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <script defer src="../site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ==================================================================
+       Header / Masthead
+       ================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="../ocelot.svg" alt="" width="30" height="30">
+        <span>OcelotShift</span>
+        <span class="brand-version" data-version>v0.1.2</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#editor">Scientific Editor</a>
+        <a href="#walkthrough">Live Flow</a>
+        <a href="#agent">Agent &amp; Skills</a>
+        <a href="#local-first">Local-First</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false" title="Toggle theme">
+          <svg data-icon="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg data-icon="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+        <a class="lang-link" href="../" hreflang="zh-CN">中文</a>
+        <a class="header-cta" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.2/OcelotShift-0.1.2-macOS-arm64.dmg">
+          Download <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================================================================
+       Hero / Opening Forest Stage
+       ================================================================== -->
+  <section class="opening" id="top">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Local-First Markdown Vault · Built-in Pi Agent · macOS Apple Silicon</span>
+          </div>
+          <h1>Work with an Agent.<br>Keep <em>every source</em> local.</h1>
+          <p>OcelotShift is a native desktop workbench built for deep research, scientific writing, and long-running agent tasks. Read PDFs and Markdown side by side, search locally with hybrid reranking, compile a cited wiki, and review every diff before anything touches disk.</p>
+        </div>
+
+        <div class="hero-download">
+          <div class="cta-group">
+            <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.2/OcelotShift-0.1.2-macOS-arm64.dmg">
+              <span>Download for macOS</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a class="cta-secondary" href="https://github.com/YeeZC/ocelot-shift-releases/releases">
+              <span>Releases &amp; Checksums</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="download-meta">
+            Apple Silicon (arm64) · <span data-version>v0.1.2</span> · Plain local folders, zero lock-in
+          </div>
+        </div>
+      </div>
+
+      <!-- Real macOS App Showcase -->
+      <div class="stage" aria-label="Workspace live captures">
+        <div class="stage-toolbar">
+          <div class="stage-tabs" role="group" aria-label="Switch workspace view">
+            <button type="button" data-shot="workbench" data-title="OcelotShift — Three-Pane Research &amp; Writing Workbench" aria-pressed="true">Full Workbench</button>
+            <button type="button" data-shot="book" data-title="OcelotShift — Structured Book Manuscript &amp; YAML Properties" aria-pressed="false">Book &amp; Properties</button>
+            <button type="button" data-shot="conversation" data-title="OcelotShift — Built-in Agent with KaTeX &amp; Context Telemetry" aria-pressed="false">Agent &amp; Math</button>
+          </div>
+          <span class="stage-hint">Real macOS capture (Chinese workspace) · Click image to inspect full size</span>
+        </div>
+
+        <div class="window-frame">
+          <div class="window-chrome">
+            <img src="../ocelot.svg" alt="" width="16" height="16">
+            <div class="window-title" data-window-title>OcelotShift — Three-Pane Research &amp; Writing Workbench</div>
+            <span class="window-zoom">macOS · Live Capture</span>
+          </div>
+
+          <figure data-frame="workbench">
+            <a class="zoom" href="../media/workbench.png" aria-label="Inspect full-size workbench capture">
+              <img src="../media/workbench.png" width="2558" height="1678" alt="OcelotShift three-pane macOS workspace: book tree on the left, Markdown chapter with YAML properties and floating outline in the center, and built-in Agent discussing calculus derivatives on the right." loading="eager">
+            </a>
+            <figcaption>
+              <span>Left: multi-level book &amp; wiki tree · Center: YAML front matter &amp; floating outline · Right: Agent reasoning, KaTeX, cache metrics &amp; voice input</span>
+              <a class="zoom" href="../media/workbench.png">Full size ↗</a>
+            </figcaption>
+          </figure>
+
+          <figure data-frame="book" hidden>
+            <a class="zoom" href="../media/book.png" aria-label="Inspect full-size book properties capture">
+              <img src="../media/book.png" width="1655" height="1460" alt="Inline YAML front matter editor tracking book chapters, completed sections, and generation status inside plain Markdown files." loading="lazy">
+            </a>
+            <figcaption>
+              <span>Visual inline YAML front matter editor tracking `/book` chapter progress—saved cleanly as standard `.md` files</span>
+              <a class="zoom" href="../media/book.png">Full size ↗</a>
+            </figcaption>
+          </figure>
+
+          <figure data-frame="conversation" hidden>
+            <a class="zoom" href="../media/conversation.png" aria-label="Inspect full-size agent conversation capture">
+              <img src="../media/conversation.png" width="870" height="1580" alt="Agent sidebar verifying a calculus derivation with KaTeX rendering, collapsible reasoning steps, Auto model routing, and token cache hit rate." loading="lazy">
+            </a>
+            <figcaption>
+              <span>Streaming Markdown &amp; KaTeX, collapsible reasoning, Auto Fast/Balanced/Deep routing, and live token/cache telemetry</span>
+              <a class="zoom" href="../media/conversation.png">Full size ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================
+       4 Architectural Guarantees Strip
+       ================================================================== -->
+  <section class="pillars" aria-label="Core architectural guarantees">
+    <div class="container pillars-grid">
+      <div class="pillar">
+        <span class="pillar-num">01 / LOCAL VAULT</span>
+        <h3>Plain Local Markdown Vaults</h3>
+        <p>Open any folder or existing Obsidian vault directly. No proprietary database—your `.md` notes and original PDFs stay on your disk.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">02 / REVIEW FIRST</span>
+        <h3>Review-First AI Writes</h3>
+        <p>Every AI draft and wiki edit lands in a private review queue and renders as an in-editor diff with revision checks before saving.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">03 / HYBRID SEARCH</span>
+        <h3>Local Hybrid Search &amp; Rerank</h3>
+        <p>SQLite FTS5 full-text search combined with local semantic embeddings and optional Metal-accelerated Qwen3-Reranker-0.6B.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">04 / DURABLE AGENT</span>
+        <h3>Durable Background Execution</h3>
+        <p>Powered by Pi Durable: multi-chapter `/book` authoring, wiki compilation, and scheduled AI tasks pause for approval and resume across restarts.</p>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- ==================================================================
+         Section 1: Research, PDF & Knowledge Graph
+         ================================================================== -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Research · PDF · Knowledge Graph</span>
+            <h2>Give every claim a direct path back to its source.</h2>
+          </div>
+          <p>Capture web snapshots and papers, annotate PDFs offline, query with local hybrid search, and follow backlinks across your entire vault.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Offline PDF Reader & Precision Citation -->
+          <article class="bento-card span-7 reveal">
+            <div>
+              <span class="bento-tag">OFFLINE PDF READER</span>
+              <h3>Offline PDF Reader with Deep-Link Citations</h3>
+              <p>Read PDFs natively with pagination, zoom, search, multi-color highlights, and remembered scroll position. Copy a page-and-selection citation into any note—clicking it later jumps straight back to that exact highlighted passage while keeping the original PDF file untouched.</p>
+              <ul class="spec-list">
+                <li>Original PDF untouched</li>
+                <li>Multi-color highlights</li>
+                <li>Graph &amp; backlink integration</li>
+                <li>Agent page-level lookup</li>
+              </ul>
+            </div>
+
+            <div class="mini-ui pdf-mock" aria-hidden="true">
+              <div class="pdf-page">
+                <div class="pdf-page-head">
+                  <span>attention-is-all-you-need.pdf</span>
+                  <span>p. 4 / 15</span>
+                </div>
+                <p style="font-size:12.5px;line-height:1.65;color:var(--muted);">
+                  Instead of performing a single attention function with d_model-dimensional keys, values and queries, we found it beneficial to
+                  <span class="pdf-highlight">linearly project the queries, keys and values h times</span>
+                  with different, learned linear projections...
+                </p>
+              </div>
+              <div class="pdf-citation-card">
+                <span class="cite-pill">PDF Citation · p.4 §3.2.2</span>
+                <p style="font-size:12.5px;color:var(--ink);margin:10px 0;">
+                  “Parallel projections let the model jointly attend to multiple representation subspaces.”<span class="footnote-sup">1</span>
+                </p>
+                <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent);">
+                  → Jump to p.4 yellow highlight
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Local Hybrid Search & Reranking -->
+          <article class="bento-card span-5 reveal">
+            <div>
+              <span class="bento-tag">SQLITE FTS5 + LOCAL RERANK</span>
+              <h3>Hybrid Search, Structured Filters &amp; Reranking</h3>
+              <p>Double-tap <kbd style="font-family:var(--font-mono);padding:1px 5px;border-radius:4px;border:1px solid var(--line-strong);font-size:12px;">Shift</kbd> anywhere to search your vault. Combine keyword FTS5, local semantic vectors, optional Qwen3-Reranker-0.6B-Q8, and <code>$</code> structured filters by path, tag, task, or property.</p>
+            </div>
+
+            <div class="mini-ui" aria-hidden="true">
+              <div class="search-mock-bar">
+                <span class="search-chip">$path:wiki/</span>
+                <span class="search-chip">$tag:paper</span>
+                <span>attention complexity</span>
+              </div>
+              <div class="search-result">
+                <div>
+                  <strong style="font-size:12.5px;color:var(--ink-strong);">wiki/ml/concept/multi-head-attention.md</strong>
+                  <div style="font-size:11.5px;color:var(--muted);">Semantic match · Qwen3-Reranker</div>
+                </div>
+                <span class="score-badge">0.94</span>
+              </div>
+              <div class="search-result">
+                <div>
+                  <strong style="font-size:12.5px;color:var(--ink-strong);">sources/transformer-notes.md</strong>
+                  <div style="font-size:11.5px;color:var(--muted);">Full-text match · 3 PDF citations</div>
+                </div>
+                <span class="score-badge">0.89</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Inbox & Web Snapshot -->
+          <article class="bento-card span-5 reveal">
+            <div>
+              <span class="bento-tag">INBOX</span>
+              <h3>Web Snapshots &amp; PDF Triage</h3>
+              <p>Save public web pages or import text-based PDFs into your local Inbox. Parse them locally and decide which sources to hand to your agent—turning raw reading into regular notes or structured wiki pages.</p>
+              <ul class="spec-list">
+                <li>Public web snapshots</li>
+                <li>Local PDF parsing</li>
+                <li>Selective wiki compilation</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Knowledge Graph & Backlinks -->
+          <article class="bento-card span-7 reveal">
+            <div>
+              <span class="bento-tag">KNOWLEDGE GRAPH &amp; WIKILINKS</span>
+              <h3>Knowledge Graph, Backlinks &amp; Outlinks</h3>
+              <p>Indexes standard Markdown links, <code>[[path#heading|alias]]</code> wikilinks, and PDF references together. Explore global or local neighborhood depth, custom color groups, orphan filters, and live background file watching.</p>
+            </div>
+            <svg class="plot-preview" viewBox="0 0 640 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Knowledge graph showing links between PDF sources, field notes, wiki syntheses, and tasks">
+              <g stroke="currentColor" stroke-opacity="0.18" stroke-width="1.5">
+                <line x1="110" y1="88" x2="255" y2="55"/>
+                <line x1="110" y1="88" x2="255" y2="122"/>
+                <line x1="255" y1="55" x2="410" y2="82"/>
+                <line x1="255" y1="122" x2="410" y2="82"/>
+                <line x1="410" y1="82" x2="545" y2="48"/>
+                <line x1="410" y1="82" x2="538" y2="128"/>
+                <line x1="255" y1="55" x2="255" y2="122" stroke-dasharray="4 4"/>
+              </g>
+              <g font-family="var(--font-mono)" font-size="11" fill="currentColor">
+                <circle cx="110" cy="88" r="10" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="2"/>
+                <text x="110" y="114" text-anchor="middle" opacity="0.8">paper.pdf</text>
+
+                <circle cx="255" cy="55" r="8" fill="var(--accent)" fill-opacity="0.85"/>
+                <text x="255" y="37" text-anchor="middle" opacity="0.85">source / card</text>
+
+                <circle cx="255" cy="122" r="7" fill="currentColor" fill-opacity="0.45"/>
+                <text x="255" y="145" text-anchor="middle" opacity="0.72">field-note.md</text>
+
+                <circle cx="410" cy="82" r="13" fill="var(--accent)"/>
+                <text x="410" y="112" text-anchor="middle" font-weight="600">wiki / synthesis</text>
+
+                <circle cx="545" cy="48" r="7" fill="var(--accent)" fill-opacity="0.65"/>
+                <text x="545" y="31" text-anchor="middle" opacity="0.78">concept / page</text>
+
+                <circle cx="538" cy="128" r="7" fill="currentColor" fill-opacity="0.4"/>
+                <text x="538" y="151" text-anchor="middle" opacity="0.72">tasks / follow-up</text>
+              </g>
+            </svg>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 2: Scientific Markdown Editor (@serval/editor-kit)
+         ================================================================== -->
+    <section class="section" id="editor">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Rich Scientific Editor</span>
+            <h2>Write prose, derive math, and plot diagrams in one Markdown file.</h2>
+          </div>
+          <p>Powered by <code>@serval/editor-kit</code>, bringing interactive math plots, chemical structures, KaTeX equations, Mermaid charts, YAML properties, and inline AI editing to plain Markdown.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- MathPlot & Science Drawing -->
+          <article class="bento-card span-6 reveal">
+            <div>
+              <span class="bento-tag">MATHPLOT &amp; SCIENCE DRAWING</span>
+              <h3>Interactive MathPlot &amp; Scientific Blocks</h3>
+              <p>Render function curves, plane geometry, convex polyhedron cross-sections, vector arrows, scatter plots, and heatmaps directly from Markdown code fences—alongside <strong>SMILES chiral molecules</strong>, <strong>Newick phylogenetic trees</strong>, and <strong>Mermaid diagrams</strong>. Every block adapts to your active theme and includes an inline AI wand to refine diagrams by prompt.</p>
+              <ul class="spec-list">
+                <li>MathPlot v1 blocks</li>
+                <li>SMILES molecules</li>
+                <li>Newick trees</li>
+                <li>Mermaid diagrams</li>
+                <li>Inline AI diagram wand</li>
+              </ul>
+            </div>
+
+            <svg class="plot-preview" viewBox="0 0 560 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MathPlot function curve preview">
+              <g stroke="currentColor" stroke-opacity="0.08" stroke-width="1">
+                <line x1="40" y1="35" x2="520" y2="35"/>
+                <line x1="40" y1="75" x2="520" y2="75"/>
+                <line x1="40" y1="115" x2="520" y2="115"/>
+                <line x1="40" y1="155" x2="520" y2="155"/>
+                <line x1="120" y1="20" x2="120" y2="170"/>
+                <line x1="220" y1="20" x2="220" y2="170"/>
+                <line x1="320" y1="20" x2="320" y2="170"/>
+                <line x1="420" y1="20" x2="420" y2="170"/>
+              </g>
+              <g stroke="currentColor" stroke-opacity="0.32" stroke-width="1.2">
+                <line x1="40" y1="115" x2="525" y2="115"/>
+                <line x1="120" y1="18" x2="120" y2="172"/>
+              </g>
+              <path d="M126 168 C142 105, 178 52, 232 48 C295 44, 385 88, 510 148" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="170" y1="48" x2="294" y2="48" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="5 4"/>
+              <circle cx="232" cy="48" r="5" fill="var(--accent)"/>
+              <g font-family="var(--font-mono)" font-size="11.5" fill="currentColor">
+                <text x="242" y="39" fill="var(--accent)" font-weight="600">x = 1/a (local max)</text>
+                <text x="415" y="102" opacity="0.72">f(x) = ln x − ax</text>
+                <text x="458" y="34" opacity="0.45">```plot</text>
+              </g>
+            </svg>
+          </article>
+
+          <!-- Writing Workbench Details -->
+          <article class="bento-card span-6 reveal">
+            <div>
+              <span class="bento-tag">MULTITAB · KATEX · VOICE</span>
+              <h3>Built for Long-Form Reading &amp; Precision</h3>
+              <p>Multi-tab navigation with per-tab history, a minimalist floating outline pinned beside your prose, visual YAML front matter, bidirectional <code>[^1]</code> footnotes, and live CJK/English word counts.</p>
+            </div>
+
+            <div class="sdk-list">
+              <div class="sdk-item">
+                <h4>Selection AI &amp; Formula Refinement</h4>
+                <p>Highlight any passage or equation to ask or edit with AI—preview KaTeX candidates inline, accept or undo cleanly, or continue the thread in the Agent sidebar with full context preserved.</p>
+              </div>
+              <div class="sdk-item">
+                <h4>Offline Voice Input</h4>
+                <p>Built-in voice input right inside the Agent composer and inline AI prompt box, complete with live waveform feedback while you dictate ideas.</p>
+              </div>
+              <div class="sdk-item">
+                <h4>Conflict-Safe Autosave</h4>
+                <p>Background saves never clobber in-progress typing. If an external tool modifies a file on disk, OcelotShift preserves your draft and alerts you instead of overwriting silently.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 3: Interactive Walkthrough (Source -> Wiki Diff -> Task)
+         ================================================================== -->
+    <section class="section" id="walkthrough">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Interactive Walkthrough · Illustrative Flow</span>
+            <h2>Try the loop: from field note to reviewed wiki &amp; follow-up task.</h2>
+          </div>
+          <p>OcelotShift keeps every claim auditable and every edit reviewable. Step through this illustrative example to see how reading, wiki diffing, and durable tasks connect.</p>
+        </div>
+
+        <div class="walkthrough-shell reveal" aria-label="Interactive research workflow demo">
+          <div class="walkthrough-bar">
+            <div class="walkthrough-title">
+              <strong>Example Vault / The Shaded Route</strong>
+              <span>Illustrative Demo</span>
+            </div>
+            <div class="walkthrough-steps" role="group" aria-label="Choose walkthrough step">
+              <button type="button" data-scene="0" aria-pressed="true"><span class="step-badge">01</span> Read Source</button>
+              <button type="button" data-scene="1" aria-pressed="false"><span class="step-badge">02</span> Review Wiki Diff</button>
+              <button type="button" data-scene="2" aria-pressed="false"><span class="step-badge">03</span> Durable Follow-up</button>
+            </div>
+          </div>
+
+          <!-- Scene 0: Source -->
+          <div class="scene-grid" data-panel="0">
+            <article class="scene-doc">
+              <span class="doc-breadcrumb">Sources / Field journal.md</span>
+              <h3>Two stretches at noon</h3>
+              <span class="doc-meta">Field journal · June 12 · YAML front matter preserved</span>
+              <p>Two routes of similar length connect the station and the library. Today I walked both and recorded the conditions underfoot.</p>
+              <blockquote>Plane trees shade three consecutive blocks. The square has shelter at its entrance, but the crossing itself is exposed.</blockquote>
+              <p style="font-size:13.5px;color:var(--muted);">Reference this note in the Agent sidebar to verify what conclusions the evidence actually supports.</p>
+            </article>
+            <aside class="scene-agent">
+              <div>
+                <div class="agent-header">
+                  <span class="agent-id"><img src="../ocelot.svg" alt="" width="22" height="22"> Ocelot Agent</span>
+                  <span class="agent-model-tag">Auto · Balanced</span>
+                </div>
+                <div class="user-bubble">What can we conclude from this walk?</div>
+                <div class="tool-trace">✓ Read Sources/Field journal.md · rev:a4f2</div>
+                <p class="agent-reply">The journal supports comparing <strong>continuous shade</strong><span class="footnote-sup">1</span>. It contains no temperature measurements, so we cannot claim one route is cooler yet.</p>
+              </div>
+              <button class="agent-next" type="button" data-open="1">Next: Review Wiki Diff →</button>
+            </aside>
+          </div>
+
+          <!-- Scene 1: Wiki Review -->
+          <div class="scene-grid" data-panel="1" hidden>
+            <article class="scene-doc">
+              <span class="doc-breadcrumb">wiki / urban-walks / synthesis / Route comparison.md</span>
+              <h3>Shade along the walk</h3>
+              <span class="doc-meta">In-editor read-only review · Source revision verified</span>
+              <p>The agent checked existing wiki pages first and drafted a targeted update backed by the source:</p>
+              <div class="diff-box">
+                <del>− Plane Tree Road is cooler than the square route.</del>
+                <ins>+ Three consecutive blocks on Plane Tree Road were shaded; the square route was exposed across the crossing. [^1]</ins>
+              </div>
+              <div class="diff-actions">
+                <button class="btn-accept" type="button" data-accept-diff data-state="pending" data-label-pending="Accept &amp; Write to Wiki" data-label-accepted="Accepted &amp; Saved ✓ (Click to reset)">Accept &amp; Write to Wiki</button>
+                <button class="btn-source" type="button" data-open="0">[^1] Source: Field journal.md ↗</button>
+              </div>
+              <div class="accepted-banner" data-accepted-banner hidden>
+                ✓ Verified revision and saved to wiki/urban-walks/synthesis/Route comparison.md. Private review draft cleaned up.
+              </div>
+            </article>
+            <aside class="scene-agent">
+              <div>
+                <div class="agent-header">
+                  <span class="agent-id"><img src="../ocelot.svg" alt="" width="22" height="22"> Ocelot Agent</span>
+                  <span class="agent-model-tag">/wiki skill loaded</span>
+                </div>
+                <div class="user-bubble">Update the route comparison page with this finding.</div>
+                <div class="tool-trace">✓ Staged draft .ocelot-shift/drafts/8c1e…md (+1 −1)</div>
+                <p class="agent-reply">Replaced the unsupported temperature claim and attached <code>[^1]</code>. Inspect the diff on the left, then accept, edit, or discard.</p>
+              </div>
+              <button class="agent-next" type="button" data-open="2">Next: Durable Follow-up →</button>
+            </aside>
+          </div>
+
+          <!-- Scene 2: Durable Tasks -->
+          <div class="scene-grid" data-panel="2" hidden>
+            <article class="scene-doc">
+              <span class="doc-breadcrumb">tasks / Observation plan · Pi Durable</span>
+              <h3>What should we measure next?</h3>
+              <span class="doc-meta">AI Task · List, Board &amp; Week/Month Calendar views</span>
+              <p>Delegate preparation of the next sampling sheet to a background AI task while keeping field work on your own list:</p>
+              <ul class="task-list">
+                <li>
+                  <span class="task-check done" aria-hidden="true">✓</span>
+                  <span><strong>Sampling sheet drafted:</strong> Ready for review with fields for timestamp, block, shade coverage, and ambient temperature.</span>
+                </li>
+                <li>
+                  <span class="task-check" aria-hidden="true"></span>
+                  <span><strong>Field measurement (your task):</strong> Walk both routes on Saturday 13:00–14:00, then hand the readings back to the agent.</span>
+                </li>
+              </ul>
+            </article>
+            <aside class="scene-agent">
+              <div>
+                <div class="agent-header">
+                  <span class="agent-id"><img src="../ocelot.svg" alt="" width="22" height="22"> Ocelot Agent</span>
+                  <span class="agent-model-tag">/tasks · Background Queue</span>
+                </div>
+                <div class="user-bubble">Prepare a checklist for the missing evidence and schedule it for Saturday.</div>
+                <div class="tool-trace">✓ Scheduled · Waiting for your acceptance before marking done</div>
+                <p class="agent-reply">The draft checklist is ready. OcelotShift never treats a model reply as automatic completion—tasks finish only after you accept the outcome.</p>
+              </div>
+              <button class="agent-next" type="button" data-open="0">Back to Step 1: Read Source ↺</button>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 4: Agent, Built-in Skills & @ocelot/sdk
+         ================================================================== -->
+    <section class="section" id="agent">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Built-in Pi Agent · Skills · @ocelot/sdk</span>
+            <h2>Set the direction. Let agents &amp; subagents carry the work forward.</h2>
+          </div>
+          <p>Bring your own model providers, steer or queue instructions mid-run, and tap into modular slash skills backed by <code>@ocelot/sdk</code>.</p>
+        </div>
+
+        <div class="skills-layout reveal">
+          <!-- Interactive Slash Skills Explorer -->
+          <div>
+            <p style="font-size:14px;color:var(--muted);margin-bottom:12px;">Type <code>/</code> in the Agent composer to load built-in skills on demand. Select a skill below to inspect it:</p>
+            <div class="skill-pills" role="group" aria-label="Select built-in skill">
+              <button class="skill-pill" type="button" data-skill-btn="wiki" aria-pressed="true">/wiki</button>
+              <button class="skill-pill" type="button" data-skill-btn="book" aria-pressed="false">/book</button>
+              <button class="skill-pill" type="button" data-skill-btn="tasks" aria-pressed="false">/tasks</button>
+              <button class="skill-pill" type="button" data-skill-btn="math-plot" aria-pressed="false">/math-plot</button>
+              <button class="skill-pill" type="button" data-skill-btn="science" aria-pressed="false">/science-drawing</button>
+              <button class="skill-pill" type="button" data-skill-btn="init" aria-pressed="false">/init</button>
+            </div>
+
+            <div class="skill-panel" data-skill-panel="wiki">
+              <div class="skill-panel-head">
+                <span class="skill-cmd">/wiki · Knowledge Compilation</span>
+                <span class="skill-badge">Reviewable</span>
+              </div>
+              <p>Compiles raw sources through inventory, extraction, planning, drafting, and verification—organizing pages under <code>wiki/topic/{source,concept,entity,synthesis,decision}</code> with revision checks and <code>[^1]</code> footnotes.</p>
+              <div class="skill-example">/wiki Compile the three sparse-attention papers in my Inbox into wiki/ml/, updating existing concept pages first.</div>
+            </div>
+
+            <div class="skill-panel" data-skill-panel="book" hidden>
+              <div class="skill-panel-head">
+                <span class="skill-cmd">/book · Multi-Chapter Book Authoring</span>
+                <span class="skill-badge">Pi Durable</span>
+              </div>
+              <p>Proposes a full outline for your approval, then dispatches independent chapter subagents in the background—tracking <code>completed_sections</code> in YAML front matter and resuming cleanly after restarts.</p>
+              <div class="skill-example">/book Draft an intuitive linear algebra handbook for ML engineers. Start with an 8-chapter outline for approval.</div>
+            </div>
+
+            <div class="skill-panel" data-skill-panel="tasks" hidden>
+              <div class="skill-panel-head">
+                <span class="skill-cmd">/tasks · Task Extraction &amp; AI Delegation</span>
+                <span class="skill-badge">List / Board / Calendar</span>
+              </div>
+              <p>Extract action items from notes, schedule with 5-minute drag precision in Week/Month calendar views, and delegate any task to AI with human-in-the-loop pause points.</p>
+              <div class="skill-example">/tasks Pull open hypotheses from this week's lab notes and delegate the literature check to AI.</div>
+            </div>
+
+            <div class="skill-panel" data-skill-panel="math-plot" hidden>
+              <div class="skill-panel-head">
+                <span class="skill-cmd">/math-plot · Interactive Math Diagrams</span>
+                <span class="skill-badge">plot v1</span>
+              </div>
+              <p>Generates <code>```plot</code> fences for function curves, plane geometry, vector fields, residuals, convex polyhedron cross-sections, and heatmaps—rendered live inside notes and agent replies.</p>
+              <div class="skill-example">/math-plot Plot f(x) = ln(x) - ax for a = 0.5, 1, 2 and annotate each local maximum with its tangent line.</div>
+            </div>
+
+            <div class="skill-panel" data-skill-panel="science" hidden>
+              <div class="skill-panel-head">
+                <span class="skill-cmd">/science-drawing · Chemistry &amp; Phylogenetics</span>
+                <span class="skill-badge">SMILES · Newick</span>
+              </div>
+              <p>Renders side-by-side SMILES chiral molecules (including rear views) and branch-length-labeled Newick trees—iteratable directly via the block's inline AI wand.</p>
+              <div class="skill-example">/science-drawing Compare (R)- and (S)-lactic acid in SMILES with a short stereochemistry note.</div>
+            </div>
+
+            <div class="skill-panel" data-skill-panel="init" hidden>
+              <div class="skill-panel-head">
+                <span class="skill-cmd">/init · Vault Conventions</span>
+                <span class="skill-badge">AGENTS.md</span>
+              </div>
+              <p>Generates a tailored <code>AGENTS.md</code> in your vault root. Read automatically before each turn (up to 32 KiB) to align tone, citation rules, and folder conventions without expanding permissions.</p>
+              <div class="skill-example">/init This is an equity research vault. Always cite filing year and page numbers, and write in concise English.</div>
+            </div>
+          </div>
+
+          <!-- Agent Capabilities & SDK -->
+          <div class="sdk-list">
+            <div class="sdk-item">
+              <h4>Bring Your Own Models &amp; Auto Routing</h4>
+              <p>Connect OAuth providers or OpenAI / Anthropic compatible APIs stored privately in <code>~/.ocelot-shift/agent</code>. Configure <strong>Fast, Balanced, and Deep</strong> tiers for Auto routing with reasoning effort controls and live token/cache/TPS readouts.</p>
+            </div>
+            <div class="sdk-item">
+              <h4>Mid-Run Steering, Queuing &amp; Subagents</h4>
+              <p>Press <kbd style="font-family:var(--font-mono);padding:1px 5px;border-radius:4px;border:1px solid var(--line-strong);font-size:12px;">Enter</kbd> to queue the next turn or <kbd style="font-family:var(--font-mono);padding:1px 5px;border-radius:4px;border:1px solid var(--line-strong);font-size:12px;">⌘ Enter</kbd> to steer the active run immediately. Delegate subquestions to subagents and watch structured tool steps live.</p>
+            </div>
+            <div class="sdk-item">
+              <h4>Typed Workspace Control via <code>@ocelot/sdk</code></h4>
+              <p>The agent uses <code>@ocelot/sdk</code> to search documents, inspect outlines and backlinks, open tabs, and manage tasks—always honoring host validation, confirmation dialogs, and system Trash.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9 Curated Native Palettes Interactive Bar -->
+        <div class="palette-band reveal">
+          <div class="palette-copy">
+            <h4>9 Curated Accent Palettes · Light &amp; Dark Aware</h4>
+            <p>OcelotShift ships with nine tuned accent palettes that adapt automatically across light and dark appearances. Click any swatch to preview it on this page:</p>
+          </div>
+          <div class="palette-swatches" role="group" aria-label="Preview accent palette">
+            <button class="swatch-btn" type="button" data-palette="ocelot" aria-pressed="true"><span class="swatch-dot" style="background:#097322"></span>Ocelot Green</button>
+            <button class="swatch-btn" type="button" data-palette="github" aria-pressed="false"><span class="swatch-dot" style="background:#0969da"></span>GitHub</button>
+            <button class="swatch-btn" type="button" data-palette="tokyo" aria-pressed="false"><span class="swatch-dot" style="background:#3d59a1"></span>Tokyo Night</button>
+            <button class="swatch-btn" type="button" data-palette="onedark" aria-pressed="false"><span class="swatch-dot" style="background:#4078f2"></span>One Dark</button>
+            <button class="swatch-btn" type="button" data-palette="dracula" aria-pressed="false"><span class="swatch-dot" style="background:#7c3aed"></span>Dracula</button>
+            <button class="swatch-btn" type="button" data-palette="catppuccin" aria-pressed="false"><span class="swatch-dot" style="background:#8839ef"></span>Catppuccin</button>
+            <button class="swatch-btn" type="button" data-palette="everforest" aria-pressed="false"><span class="swatch-dot" style="background:#3a94c5"></span>Everforest</button>
+            <button class="swatch-btn" type="button" data-palette="gruvbox" aria-pressed="false"><span class="swatch-dot" style="background:#b57614"></span>Gruvbox</button>
+            <button class="swatch-btn" type="button" data-palette="rosepine" aria-pressed="false"><span class="swatch-dot" style="background:#b4637a"></span>Rosé Pine</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 5: Local-First & Security Boundaries
+         ================================================================== -->
+    <section class="section" id="local-first">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Local-First &amp; Transparent Boundaries</span>
+            <h2>Your files stay yours. Every permission is explicit.</h2>
+          </div>
+          <p>We keep a clear line between what stays purely on your machine and what talks to your configured online models or web tools.</p>
+        </div>
+
+        <div class="trust-grid reveal">
+          <div class="trust-col">
+            <h3>Stays on Your Machine</h3>
+            <ul>
+              <li><strong>Notes &amp; Manuscripts:</strong> Plain Markdown (<code>.md</code>) files inside your local vault folder—ready for Git or any editor.</li>
+              <li><strong>PDFs &amp; Annotations:</strong> Original PDFs remain untouched; highlights and citation anchors live separately.</li>
+              <li><strong>Search &amp; Rerank Models:</strong> SQLite FTS5, local semantic embeddings, and optional Qwen3-Reranker run locally.</li>
+              <li><strong>Conversations &amp; Drafts:</strong> Persisted per vault inside <code>.ocelot-shift/</code>, isolated when you switch vaults.</li>
+            </ul>
+          </div>
+
+          <div class="trust-col">
+            <h3>Explicit Guardrails &amp; Network</h3>
+            <ul>
+              <li><strong>Vault-Scoped Execution:</strong> Bash and subprocess file access is bounded to the active vault; attached external files are read-only.</li>
+              <li><strong>Three Approval Modes:</strong> Choose Ask, Auto-Approve, or Full Access per session—or disable shell execution entirely.</li>
+              <li><strong>Safe Deletion:</strong> AI file deletions must go through <code>@ocelot/sdk</code> confirmation and system Trash; direct shell deletion is intercepted.</li>
+              <li><strong>Opt-in Network:</strong> Network calls occur only for your configured online LLM providers or explicit web fetch/search tools.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 6: FAQ & Installation
+         ================================================================== -->
+    <section class="section" id="faq">
+      <div class="container faq-layout reveal">
+        <div>
+          <span class="eyebrow">FAQ &amp; Installation</span>
+          <h2 style="font-size:clamp(28px,3.2vw,42px);line-height:1.14;letter-spacing:-0.032em;color:var(--ink-strong);">Workspace &amp; Installation</h2>
+          <p style="margin-top:14px;color:var(--muted);font-size:15.5px;">Native macOS Apple Silicon installers, release notes, and SHA-256 checksums are published on GitHub Releases.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I install OcelotShift on macOS?</summary>
+            <p>Download the Apple Silicon <code>.dmg</code>, open it, and drag <code>OcelotShift.app</code> into Applications. Version <span data-version>v0.1.2</span> is ad-hoc signed and not yet notarized by Apple; if Gatekeeper prompts on first launch, Control-click the app in Applications and choose Open, or allow it in System Settings → Privacy &amp; Security. Checksums are included in the GitHub release notes.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I open my existing Obsidian vault or Markdown folder?</summary>
+            <p>Yes. OcelotShift opens any local folder directly with zero migration, supporting <code>[[wikilinks]]</code>, YAML front matter, and nested directories. Removing a vault from the switcher only updates your registry and never deletes files on disk.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I need a separate CLI or subscription to use the built-in Agent?</summary>
+            <p>No. The Pi / Bun agent runtime is bundled with the app. Configure your own model provider (OAuth or OpenAI / Anthropic compatible API key) in Settings → Core Plugins → Agent. Credentials stay isolated in <code>~/.ocelot-shift/agent</code>.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does it support bilingual UI and custom keyboard shortcuts?</summary>
+            <p>Yes. Full English and Simplified Chinese interfaces (or follow system language), light/dark/system themes, and fully customizable workbench shortcuts with conflict detection.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================================================================
+       Closing Download Banner & Footer
+       ================================================================== -->
+  <section class="closing">
+    <div class="container closing-inner">
+      <div class="closing-copy">
+        <h2>Bring your next research project home.</h2>
+        <p>Download OcelotShift for macOS, point it at a local folder, and start reading, plotting, and compiling a wiki with your agent.</p>
+      </div>
+      <div class="cta-group">
+        <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.2/OcelotShift-0.1.2-macOS-arm64.dmg">
+          <span>Download for macOS (<span data-version>v0.1.2</span>)</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a class="cta-secondary" href="https://github.com/YeeZC/ocelot-shift-releases/releases">
+          <span>All Releases ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="../ocelot.svg" alt="" width="22" height="22">
+        <span>OcelotShift</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/YeeZC/ocelot-shift-releases/releases">Release notes &amp; downloads ↗</a>
+        <a href="https://github.com/YeeZC/ocelot-shift-releases">GitHub Repository ↗</a>
+        <a href="../" hreflang="zh-CN">中文</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="viewer" aria-label="Full-size screenshot preview">
+    <form method="dialog">
+      <button type="submit" autofocus>Close preview ×</button>
+    </form>
+  </dialog>
+</body>
+</html>
