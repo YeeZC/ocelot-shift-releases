@@ -1,16 +1,20 @@
-const notes = Array.from(document.querySelectorAll('[data-note]'));
-function showNote(index) {
-  for (const button of notes) {
-    const selected = button.dataset.note === index;
-    button.setAttribute('aria-pressed', String(selected));
-    document.getElementById('note-' + button.dataset.note).hidden = !selected;
+const selectors = document.querySelectorAll('[data-scene]');
+const panels = document.querySelectorAll('[data-panel]');
+
+function selectScene(index) {
+  for (const selector of selectors) {
+    selector.setAttribute('aria-pressed', String(selector.dataset.scene === index));
   }
+  for (const panel of panels) panel.hidden = panel.dataset.panel !== index;
 }
-for (const button of notes) button.onclick = () => showNote(button.dataset.note);
-for (const link of document.querySelectorAll('[data-link]')) {
+
+for (const selector of selectors) {
+  selector.onclick = () => selectScene(selector.dataset.scene);
+}
+for (const link of document.querySelectorAll('[data-open]')) {
   link.onclick = () => {
-    showNote(link.dataset.link);
-    notes[Number(link.dataset.link)].focus({preventScroll:true});
+    selectScene(link.dataset.open);
+    selectors[Number(link.dataset.open)].focus({ preventScroll: true });
   };
 }
 
