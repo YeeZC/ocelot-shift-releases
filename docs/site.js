@@ -191,7 +191,7 @@
   }
 
   /* ------------------------------------------------------------------
-   * 6. Dynamic GitHub Releases DMG Resolver (with v0.1.2 fallback)
+   * 6. Dynamic GitHub Releases DMG Resolver (with v0.1.5 fallback)
    * ------------------------------------------------------------------ */
   async function resolveLatestRelease() {
     const response = await fetch(
