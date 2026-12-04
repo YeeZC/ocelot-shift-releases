@@ -652,7 +652,6 @@
           <div class="trust-col">
             <h3>Explicit Guardrails &amp; Network</h3>
             <ul>
-              <li><strong>Vault-Scoped Execution:</strong> Bash and subprocess file access is bounded to the active vault; attached external files are read-only.</li>
               <li><strong>Three Approval Modes:</strong> Choose Ask, Auto-Approve, or Full Access per session—or disable shell execution entirely.</li>
               <li><strong>Safe Deletion:</strong> AI file deletions must go through <code>@ocelot/sdk</code> confirmation and system Trash; direct shell deletion is intercepted.</li>
               <li><strong>Opt-in Network:</strong> Network calls occur only for your configured online LLM providers or explicit web fetch/search tools.</li>

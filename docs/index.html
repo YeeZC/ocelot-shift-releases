@@ -656,7 +656,6 @@
           <div class="trust-col">
             <h3>明确的权限与网络边界</h3>
             <ul>
-              <li><strong>Vault 沙箱约束：</strong>Bash 与子进程的文件访问严格限定在当前 Vault 内；会话附加的外部文件仅只读可用。</li>
               <li><strong>三级命令审批：</strong>会话可按需选择「请求批准 / 帮我批准 / 完全访问」，也可一键关闭命令执行权限。</li>
               <li><strong>删除安全护栏：</strong>AI 删除文件必须经 <code>@ocelot/sdk</code> 走宿主确认与系统废纸篓，命令层自动拦截直接删除。</li>
               <li><strong>按需联网：</strong>仅在你配置在线模型供应商或主动使用网页抓取/搜索工具时发起网络请求。</li>
