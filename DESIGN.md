@@ -83,13 +83,13 @@ Use modest rounding on controls. Join a screenshot and its caption edge to edge,
 ## Components
 
 - **Download link.** Pair the platform action with a directional arrow and nearby architecture information.
-- **Workspace selector.** Keep the three buttons in workspace, book and conversation order. Open on the full workspace and expose the current choice through its filled state and pressed attribute.
+- **Workspace selector.** Keep the four buttons in workspace, book, conversation and history order. Open on the full workspace and expose the current choice through its filled state and pressed attribute.
 - **Evidence figure.** Pair the view with a caption and an underlined full-size link. Keep a visible close control in the enlarged view.
-- **Practice exercise.** Keep source text on paper and agent commentary on a tinted surface. Connect each proposed change to its source.
+- **Practice exercise.** Keep source text on paper and agent commentary on a tinted surface. Connect each version to its source.
 - **Focus.** Give keyboard focus a 3px outline with a 3px offset. Use a light lime outline against the forest surface.
 
 ## Do's and Don'ts
 
-- Do keep the citation, proposed change and accepted result identifiable in the example.
+- Do keep the citation, version comparison and restored text identifiable in the example.
 - Do keep the full-size view reachable by keyboard.
 - Don't present illustrative research as a customer record.

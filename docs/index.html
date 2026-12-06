@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>OcelotShift · 本地优先的 Agent 研究与知识工作台</title>
-  <meta name="description" content="OcelotShift 是面向深度研究、科学写作与任务驱动 Agent 的本地优先 macOS 桌面工作台。集 Markdown 笔记、离线 PDF 引用、本地混合语义检索、Wiki 审阅编纂与持久化后台 Agent 于一体。">
+  <meta name="description" content="在 Mac 上用 OcelotShift 阅读 PDF 和 Markdown，追溯引用，让 Agent 整理 Wiki、撰写书稿和跟进任务。文档历史保存在本地，可逐处对比并恢复旧版本。">
   <link rel="icon" href="./ocelot.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./site.css">
-  <script defer src="./site.js"></script>
+  <link rel="stylesheet" href="./site.css?v=0.1.7">
+  <script defer src="./site.js?v=0.1.7"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -24,13 +24,13 @@
       <a class="brand" href="./">
         <img src="./ocelot.svg" alt="" width="30" height="30">
         <span>OcelotShift</span>
-        <span class="brand-version" data-version>v0.1.5</span>
+        <span class="brand-version" data-version>v0.1.7</span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
         <a href="#capabilities">核心能力</a>
         <a href="#editor">科学编辑</a>
-        <a href="#walkthrough">审阅演练</a>
+        <a href="#walkthrough">工作流演示</a>
         <a href="#agent">Agent 与技能</a>
         <a href="#local-first">本地与安全</a>
         <a href="#faq">安装与问答</a>
@@ -47,7 +47,7 @@
           </svg>
         </button>
         <a class="lang-link" href="en/" hreflang="en">English</a>
-        <a class="header-cta" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.5/OcelotShift-0.1.5-macOS-arm64.dmg">
+        <a class="header-cta" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.7/OcelotShift-0.1.7-macOS-arm64.dmg">
           下载 <span aria-hidden="true">↓</span>
         </a>
       </div>
@@ -66,12 +66,12 @@
             <span>本地优先 Markdown 资料库 · 内置 Pi 智能体 · macOS Apple Silicon</span>
           </div>
           <h1>把资料交给 Agent，<br>把判断与知识留在本地。</h1>
-          <p>OcelotShift 是为深度研究、科学写作与长周期任务打造的原生桌面工作台。在同一扇窗口里读 PDF 与 Markdown、用本地混合检索追踪证据、让 Agent 起草 Wiki 或整本书稿，并在审阅每一处差异后才写入磁盘。</p>
+          <p>在同一扇窗口里读 PDF、查笔记，让 Agent 把有出处的结论整理成 Wiki。打开文档历史，逐处对比改动，随时找回某一次保存的内容。</p>
         </div>
 
         <div class="hero-download">
           <div class="cta-group">
-            <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.5/OcelotShift-0.1.5-macOS-arm64.dmg">
+            <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.7/OcelotShift-0.1.7-macOS-arm64.dmg">
               <span>下载 macOS 版</span>
               <span aria-hidden="true">↓</span>
             </a>
@@ -81,7 +81,7 @@
             </a>
           </div>
           <div class="download-meta">
-            Apple Silicon (arm64) · <span data-version>v0.1.5</span> · 纯本地文件夹，零云端锁定
+            Apple Silicon (arm64) · <span data-version>v0.1.7</span> · 纯本地文件夹，零云端锁定
           </div>
         </div>
       </div>
@@ -93,44 +93,55 @@
             <button type="button" data-shot="workbench" data-title="OcelotShift — 数学手记 / 切线与局部近似" aria-pressed="true">完整工作台</button>
             <button type="button" data-shot="book" data-title="OcelotShift — 笔记中的函数图与切线" aria-pressed="false">数学笔记</button>
             <button type="button" data-shot="conversation" data-title="OcelotShift — 切线近似的误差" aria-pressed="false">Agent 问答</button>
+            <button type="button" data-shot="history" data-title="OcelotShift — 文档历史" aria-pressed="false">文档历史</button>
           </div>
-          <span class="stage-hint">macOS 真实运行画面 · 点击截图可放大检视细节</span>
+          <span class="stage-hint">示例工作区 · 点击截图查看大图</span>
         </div>
 
         <div class="window-frame">
           <div class="window-chrome">
             <img src="./ocelot.svg" alt="" width="16" height="16">
             <div class="window-title" data-window-title>OcelotShift — 数学手记 / 切线与局部近似</div>
-            <span class="window-zoom">macOS · Live Capture</span>
+            <span class="window-zoom">macOS · v0.1.7</span>
           </div>
 
           <figure data-frame="workbench">
-            <a class="zoom" href="./media/workbench.png?v=0.1.5" aria-label="放大查看完整工作台">
-              <img src="./media/workbench.png?v=0.1.5" width="2798" height="1798" alt="在同一个窗口查看笔记目录、函数图和关于切线的问答。" loading="eager">
+            <a class="zoom" href="./media/workbench.png?v=0.1.7" aria-label="放大查看完整工作台">
+              <img src="./media/workbench.png?v=0.1.7" width="2880" height="1856" alt="在同一个窗口查看笔记目录、函数图和关于切线的问答。" loading="eager">
             </a>
             <figcaption>
               <span>在同一个窗口查看笔记目录、函数图和关于切线的问答。</span>
-              <a class="zoom" href="./media/workbench.png?v=0.1.5">查看大图 ↗</a>
+              <a class="zoom" href="./media/workbench.png?v=0.1.7">查看大图 ↗</a>
             </figcaption>
           </figure>
 
           <figure data-frame="book" hidden>
-            <a class="zoom" href="./media/book.png?v=0.1.5" aria-label="放大查看数学笔记">
-              <img src="./media/book.png?v=0.1.5" width="1600" height="1580" alt="抛物线与切线在切点相接，右浮动的函数图与推导排在同一页。" loading="lazy">
+            <a class="zoom" href="./media/book.png?v=0.1.7" aria-label="放大查看数学笔记">
+              <img src="./media/book.png?v=0.1.7" width="1440" height="2320" alt="在图上找到抛物线与切线相接的点，再对照下方的推导。" loading="lazy">
             </a>
             <figcaption>
-              <span>抛物线与切线在切点相接，右浮动的函数图与推导排在同一页。</span>
-              <a class="zoom" href="./media/book.png?v=0.1.5">查看大图 ↗</a>
+              <span>在图上找到抛物线与切线相接的点，再对照下方的推导。</span>
+              <a class="zoom" href="./media/book.png?v=0.1.7">查看大图 ↗</a>
             </figcaption>
           </figure>
 
           <figure data-frame="conversation" hidden>
-            <a class="zoom" href="./media/conversation.png?v=0.1.5" aria-label="放大查看Agent 问答">
-              <img src="./media/conversation.png?v=0.1.5" width="696" height="1680" alt="Agent 用公式和数值表解释距离切点越近，近似为何越准确。" loading="lazy">
+            <a class="zoom" href="./media/conversation.png?v=0.1.7" aria-label="放大查看 Agent 问答">
+              <img src="./media/conversation.png?v=0.1.7" width="704" height="1752" alt="Agent 用公式和数值表解释距离切点越近，近似为何越准确。" loading="lazy">
             </a>
             <figcaption>
               <span>Agent 用公式和数值表解释距离切点越近，近似为何越准确。</span>
-              <a class="zoom" href="./media/conversation.png?v=0.1.5">查看大图 ↗</a>
+              <a class="zoom" href="./media/conversation.png?v=0.1.7">查看大图 ↗</a>
+            </figcaption>
+          </figure>
+
+          <figure data-frame="history" hidden>
+            <a class="zoom" href="./media/history.png?v=0.1.7" aria-label="对比笔记的两个版本">
+              <img src="./media/history.png?v=0.1.7" width="2432" height="1776" alt="对比笔记的两个版本" loading="lazy">
+            </a>
+            <figcaption>
+              <span>从左侧选择一次保存，查看标题改动。右上角的「恢复此版本」会保留当前内容。</span>
+              <a class="zoom" href="./media/history.png?v=0.1.7">查看大图 ↗</a>
             </figcaption>
           </figure>
         </div>
@@ -149,9 +160,9 @@
         <p>直接打开任意文件夹或现有 Obsidian Vault。不建封闭数据库，文件永远以标准 `.md` 与原样 PDF 留在你的磁盘上。</p>
       </div>
       <div class="pillar">
-        <span class="pillar-num">02 / REVIEW FIRST</span>
-        <h3>审阅优先，拒绝静默覆盖</h3>
-        <p>Agent 新建与改写全部先生成私有待审草稿，在主编辑区直接以富文本 Diff 呈现；带并发版本校验，采纳后才写入。</p>
+        <span class="pillar-num">02 / DOCUMENT HISTORY</span>
+        <h3>对比改动，找回旧版</h3>
+        <p>编辑器和 Agent 的保存记录按小时分组。选中一个版本，逐处查看差异。恢复会新增一条记录，之后的修改仍可找回。</p>
       </div>
       <div class="pillar">
         <span class="pillar-num">03 / HYBRID SEARCH</span>
@@ -393,16 +404,16 @@
     </section>
 
     <!-- ==================================================================
-         Section 3: Interactive Walkthrough (Source -> Wiki Diff -> Task)
+         Section 3: Interactive Walkthrough (Source -> Document History -> Task)
          ================================================================== -->
     <section class="section" id="walkthrough">
       <div class="container">
         <div class="section-head reveal">
           <div>
             <span class="eyebrow">Interactive Walkthrough · 示例工作流</span>
-            <h2>亲手体验：从一页笔记，到审阅 Wiki 与派发任务。</h2>
+            <h2>哪条路更凉快？回到现场记录里找答案。</h2>
           </div>
-          <p>OcelotShift 的核心原则是「证据可追溯、修改先审阅」。下面以一组示例数据，模拟你在同一工作台里完成研究闭环的三个步骤。</p>
+          <p>一处改写把「树荫更多」变成了「气温更低」。在这个示例里，你可以核对原文、恢复有依据的旧版，再把缺少的测量安排到下一次实地观察。</p>
         </div>
 
         <div class="walkthrough-shell reveal" aria-label="交互式研究闭环演示">
@@ -413,7 +424,7 @@
             </div>
             <div class="walkthrough-steps" role="group" aria-label="选择演示步骤">
               <button type="button" data-scene="0" aria-pressed="true"><span class="step-badge">01</span> 阅读原文</button>
-              <button type="button" data-scene="1" aria-pressed="false"><span class="step-badge">02</span> 审阅 Wiki 差异</button>
+              <button type="button" data-scene="1" aria-pressed="false"><span class="step-badge">02</span> 对比版本</button>
               <button type="button" data-scene="2" aria-pressed="false"><span class="step-badge">03</span> 后台任务跟进</button>
             </div>
           </div>
@@ -438,27 +449,28 @@
                 <div class="tool-trace">✓ 已读取 资料/现场记录.md · 校验版本 rev:a4f2</div>
                 <p class="agent-reply">这份记录支持比较两条路的<strong>遮阴连续性</strong><span class="footnote-sup">1</span>。但原文中没有测温数据，尚不能推断两条路的实际温差。</p>
               </div>
-              <button class="agent-next" type="button" data-open="1">下一步：审阅 Wiki 提案 →</button>
+              <button class="agent-next" type="button" data-open="1">下一步：对比 Wiki 版本 →</button>
             </aside>
           </div>
 
-          <!-- Scene 1: Wiki Review -->
+          <!-- Scene 1: Document History -->
           <div class="scene-grid" data-panel="1" hidden>
             <article class="scene-doc">
               <span class="doc-breadcrumb">wiki / 城市步行 / 综合 / 路线比较.md</span>
               <h3>步行路线的遮阴</h3>
-              <span class="doc-meta">主编辑区只读审阅视图 · 来源版本已校验</span>
-              <p>Agent 已先检索现有 Wiki 页面，提出如下精确修订，并自动关联原始来源：</p>
-              <div class="diff-box">
-                <del>− 梧桐路比广场路更凉快。</del>
-                <ins>+ 梧桐路连续三个街区有树荫覆盖；广场路仅入口处有遮挡，中段暴露在露天阳光下。[^1]</ins>
+              <span class="doc-meta" data-comparison>文档历史 · 6 月 12 日 14:10 → 当前文档</span>
+              <p data-comparison>旧版记录了树荫的分布。现在的说法多了一条没有测量依据的结论。</p>
+              <div class="diff-box" data-comparison>
+                <del>− 梧桐路连续三个街区有树荫。广场路只有入口有遮挡，中段露天。[^1]</del>
+                <ins>+ 梧桐路比广场路更凉快。</ins>
               </div>
+              <p data-restored hidden>梧桐路连续三个街区有树荫。广场路只有入口有遮挡，中段露天。[^1]</p>
               <div class="diff-actions">
-                <button class="btn-accept" type="button" data-accept-diff data-state="pending" data-label-pending="采纳并写入 Wiki" data-label-accepted="已采纳写入 ✓（点击撤销演示）">采纳并写入 Wiki</button>
+                <button class="btn-restore" type="button" data-restore data-reset="重置示例">恢复此版本</button>
                 <button class="btn-source" type="button" data-open="0">[^1] 来源：现场记录.md ↗</button>
               </div>
-              <div class="accepted-banner" data-accepted-banner hidden>
-                ✓ 已通过 Vault 版本校验并写入 wiki/城市步行/综合/路线比较.md，私有待审草稿已自动清理。
+              <div class="restored-banner" data-restored role="status" hidden>
+                <strong>已恢复为新版本。恢复前的内容仍在历史中。</strong>
               </div>
             </article>
             <aside class="scene-agent">
@@ -467,9 +479,9 @@
                   <span class="agent-id"><img src="./ocelot.svg" alt="" width="22" height="22"> Ocelot Agent</span>
                   <span class="agent-model-tag">/wiki 技能已加载</span>
                 </div>
-                <div class="user-bubble">把结论补进路线比较页。</div>
-                <div class="tool-trace">✓ 生成待审草稿 .ocelot-shift/drafts/8c1e…md (+1 −1)</div>
-                <p class="agent-reply">已修正无测温依据的旧表述，并附上 <code>[^1]</code> 原文引用。你可以直接在左侧主区点击采纳、继续修改或放弃。</p>
+                <div class="user-bubble">哪一版保留了现场记录的原意？</div>
+                <div class="tool-trace">✓ 已对比 14:10 的版本与当前文档</div>
+                <p class="agent-reply">14:10 的版本只写了沿途看到的树荫，还保留了脚注 <code>[^1]</code>。要比较气温，需要在同一时段测量两条路。</p>
               </div>
               <button class="agent-next" type="button" data-open="2">下一步：派发后续任务 →</button>
             </aside>
@@ -481,11 +493,11 @@
               <span class="doc-breadcrumb">tasks / 观测计划 · Pi Durable</span>
               <h3>下一次怎么补充温度证据？</h3>
               <span class="doc-meta">AI 待办 · 支持列表 / 看板 / 周月日历拖动排期</span>
-              <p>把缺失证据的复测准备转交给 AI 任务，Agent 在后台生成记录模板并等待你的最终确认：</p>
+              <p>让后台 Agent 准备记录表，把实地测量留在自己的待办清单中。</p>
               <ul class="task-list">
                 <li>
                   <span class="task-check done" aria-hidden="true">✓</span>
-                  <span><strong>已起草复测记录表：</strong>包含时间、路段、遮阴比例与实测气温字段，已放入待审队列。</span>
+                  <span><strong>已保存复测记录表</strong>，包含时间、路段、遮阴比例和实测气温。</span>
                 </li>
                 <li>
                   <span class="task-check" aria-hidden="true"></span>
@@ -500,8 +512,8 @@
                   <span class="agent-model-tag">/tasks · 后台顺序队列</span>
                 </div>
                 <div class="user-bubble">根据缺失的证据，准备复测清单并排到本周六。</div>
-                <div class="tool-trace">✓ 任务已排期 · 等待用户采纳成果后标记完成</div>
-                <p class="agent-reply">清单草稿已就绪。OcelotShift 不会把模型回答自动当作任务成功——只有你确认采纳后，成果才会落盘并勾选完成。</p>
+                <div class="tool-trace">✓ 记录表已保存 · 周六实地采样已排期</div>
+                <p class="agent-reply">周六采样时，请用相同的仪器和测量高度。填好表格后，我可以对比两条路线的气温。</p>
               </div>
               <button class="agent-next" type="button" data-open="0">回到第一步：阅读原文 ↺</button>
             </aside>
@@ -539,7 +551,7 @@
             <div class="skill-panel" data-skill-panel="wiki">
               <div class="skill-panel-head">
                 <span class="skill-cmd">/wiki · 知识库编纂与维护</span>
-                <span class="skill-badge">审阅发布</span>
+                <span class="skill-badge">版本追溯</span>
               </div>
               <p>按「盘点 → 提取 → 规划 → 撰写 → 验收」推进全仓或单篇资料编纂，自动归类至 <code>wiki/主题/{来源,概念,实体,综合,决策}</code>，写入前逐项校验来源版本并保留 <code>[^1]</code> 脚注。</p>
               <div class="skill-example">/wiki 把收件站里这 3 篇关于稀疏注意力的论文整理进 wiki/ml/，先检查已有概念页避免重复。</div>
@@ -550,7 +562,7 @@
                 <span class="skill-cmd">/book · 全书编排与分章子代理撰写</span>
                 <span class="skill-badge">Pi Durable</span>
               </div>
-              <p>先与你确认全书大纲与章节结构；批准后按章节分派独立子 Agent 在后台持续撰写与核验，记录每章 <code>completed_sections</code> 状态，支持中断续写与逐章人工审阅。</p>
+              <p>先与你确认全书大纲与章节结构；批准后按章节分派独立子 Agent 在后台持续撰写与核验，记录每章 <code>completed_sections</code> 状态，支持中断续写，也可在文档历史中逐章查看改动。</p>
               <div class="skill-example">/book 面向机器学习工程师写一本线性代数直觉入门，先给出 8 章大纲让我审批。</div>
             </div>
 
@@ -649,14 +661,14 @@
               <li><strong>笔记与书稿：</strong>直接以标准 Markdown (<code>.md</code>) 存放在你的 Vault 文件夹内，随时可用任何编辑器或 Git 管理。</li>
               <li><strong>PDF 与批注：</strong>PDF 原件保持原样，选区高亮与笔记引用单独管理，不破坏原始文件校验值。</li>
               <li><strong>索引与检索模型：</strong>SQLite FTS5、本地语义向量与可选 Qwen3-Reranker 全部在本机运行与缓存。</li>
-              <li><strong>会话与待审草稿：</strong>按仓库持久化于 <code>.ocelot-shift/</code>，切换仓库自动隔离恢复。</li>
+              <li><strong>文档历史</strong>随仓库保存在 <code>.ocelot-shift/snapshots</code>，同一小时的每次保存都可以单独查看。</li>
             </ul>
           </div>
 
           <div class="trust-col">
             <h3>明确的权限与网络边界</h3>
             <ul>
-              <li><strong>三级命令审批：</strong>会话可按需选择「请求批准 / 帮我批准 / 完全访问」，也可一键关闭命令执行权限。</li>
+              <li><strong>文档写入权限</strong>可按会话选择。「请求批准」会先询问，「帮我批准」和「完全访问」允许直接保存。</li>
               <li><strong>删除安全护栏：</strong>AI 删除文件必须经 <code>@ocelot/sdk</code> 走宿主确认与系统废纸篓，命令层自动拦截直接删除。</li>
               <li><strong>按需联网：</strong>仅在你配置在线模型供应商或主动使用网页抓取/搜索工具时发起网络请求。</li>
             </ul>
@@ -678,8 +690,13 @@
 
         <div class="faq-list">
           <details class="faq-item" open>
+            <summary>从 0.1.6 升级前，待审提案怎么处理？</summary>
+            <p>请先在旧版处理要保留的提案。0.1.7 用文档历史取代了审阅队列，未采纳的提案不会自动转成历史版本。「请求批准」会在 Agent 写入前询问，「帮我批准」和「完全访问」允许直接保存。</p>
+          </details>
+
+          <details class="faq-item" open>
             <summary>如何在 Mac 上安装 OcelotShift？</summary>
-            <p>下载适用于 Apple Silicon 的 <code>.dmg</code> 安装包，打开并将 <code>OcelotShift.app</code> 拖入「应用程序」文件夹。当前 <span data-version>v0.1.5</span> 使用 ad-hoc 签名，尚未经过 Apple 公证；首次打开若系统提示来源未验证，可在「应用程序」中右键点击应用选择「打开」，或在「系统设置 → 隐私与安全性」中允许运行。GitHub Releases 页面提供完整校验摘要。</p>
+            <p>下载适用于 Apple Silicon 的 <code>.dmg</code> 安装包，打开并将 <code>OcelotShift.app</code> 拖入「应用程序」文件夹。当前 <span data-version>v0.1.7</span> 使用 ad-hoc 签名，尚未经过 Apple 公证；首次打开若系统提示来源未验证，可在「应用程序」中右键点击应用选择「打开」，或在「系统设置 → 隐私与安全性」中允许运行。GitHub Releases 页面提供完整校验摘要。</p>
           </details>
 
           <details class="faq-item">
@@ -711,8 +728,8 @@
         <p>下载 OcelotShift for macOS，打开任意文件夹，立刻开始与 Agent 一起阅读、绘图、编纂 Wiki。</p>
       </div>
       <div class="cta-group">
-        <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.5/OcelotShift-0.1.5-macOS-arm64.dmg">
-          <span>下载 macOS 版 (<span data-version>v0.1.5</span>)</span>
+        <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.7/OcelotShift-0.1.7-macOS-arm64.dmg">
+          <span>下载 macOS 版 (<span data-version>v0.1.7</span>)</span>
           <span aria-hidden="true">↓</span>
         </a>
         <a class="cta-secondary" href="https://github.com/YeeZC/ocelot-shift-releases/releases">

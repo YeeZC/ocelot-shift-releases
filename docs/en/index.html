@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>OcelotShift · Local-First Agent Research &amp; Knowledge Workbench</title>
-  <meta name="description" content="OcelotShift is a local-first macOS workbench for deep research, scientific writing, and task-driven agents. Markdown vaults, offline PDF citations, local hybrid search, reviewable wiki compilation, and durable background agents in one native app.">
+  <meta name="description" content="Read PDFs and Markdown, trace citations, and work with an agent on a local wiki. Compare saved versions of your notes and restore earlier work on your Mac.">
   <link rel="icon" href="../ocelot.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../site.css">
-  <script defer src="../site.js"></script>
+  <link rel="stylesheet" href="../site.css?v=0.1.7">
+  <script defer src="../site.js?v=0.1.7"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,7 +24,7 @@
       <a class="brand" href="./">
         <img src="../ocelot.svg" alt="" width="30" height="30">
         <span>OcelotShift</span>
-        <span class="brand-version" data-version>v0.1.5</span>
+        <span class="brand-version" data-version>v0.1.7</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
@@ -47,7 +47,7 @@
           </svg>
         </button>
         <a class="lang-link" href="../" hreflang="zh-CN">中文</a>
-        <a class="header-cta" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.5/OcelotShift-0.1.5-macOS-arm64.dmg">
+        <a class="header-cta" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.7/OcelotShift-0.1.7-macOS-arm64.dmg">
           Download <span aria-hidden="true">↓</span>
         </a>
       </div>
@@ -66,12 +66,12 @@
             <span>Local-First Markdown Vault · Built-in Pi Agent · macOS Apple Silicon</span>
           </div>
           <h1>Work with an Agent.<br>Keep <em>every source</em> local.</h1>
-          <p>OcelotShift is a native desktop workbench built for deep research, scientific writing, and long-running agent tasks. Read PDFs and Markdown side by side, search locally with hybrid reranking, compile a cited wiki, and review every diff before anything touches disk.</p>
+          <p>Read PDFs alongside your notes and ask the agent to build a wiki with citations. Open document history to compare edits and bring back any saved version.</p>
         </div>
 
         <div class="hero-download">
           <div class="cta-group">
-            <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.5/OcelotShift-0.1.5-macOS-arm64.dmg">
+            <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.7/OcelotShift-0.1.7-macOS-arm64.dmg">
               <span>Download for macOS</span>
               <span aria-hidden="true">↓</span>
             </a>
@@ -81,7 +81,7 @@
             </a>
           </div>
           <div class="download-meta">
-            Apple Silicon (arm64) · <span data-version>v0.1.5</span> · Plain local folders, zero lock-in
+            Apple Silicon (arm64) · <span data-version>v0.1.7</span> · Plain local folders, zero lock-in
           </div>
         </div>
       </div>
@@ -93,44 +93,55 @@
             <button type="button" data-shot="workbench" data-title="OcelotShift — Math Notebook / Tangent Line Approximation" aria-pressed="true">Full Workbench</button>
             <button type="button" data-shot="book" data-title="OcelotShift — Plotting a Tangent Line" aria-pressed="false">Math Note</button>
             <button type="button" data-shot="conversation" data-title="OcelotShift — Estimating the Approximation Error" aria-pressed="false">Agent Conversation</button>
+            <button type="button" data-shot="history" data-title="OcelotShift — Document history" aria-pressed="false">History</button>
           </div>
-          <span class="stage-hint">Real macOS capture (Chinese workspace) · Click image to inspect full size</span>
+          <span class="stage-hint">Sample workspace in Chinese · Select an image to enlarge</span>
         </div>
 
         <div class="window-frame">
           <div class="window-chrome">
             <img src="../ocelot.svg" alt="" width="16" height="16">
             <div class="window-title" data-window-title>OcelotShift — Math Notebook / Tangent Line Approximation</div>
-            <span class="window-zoom">macOS · Live Capture</span>
+            <span class="window-zoom">macOS · v0.1.7</span>
           </div>
 
           <figure data-frame="workbench">
-            <a class="zoom" href="../media/workbench.png?v=0.1.5" aria-label="Enlarge Full Workbench">
-              <img src="../media/workbench.png?v=0.1.5" width="2798" height="1798" alt="A calculus note, its function plot, and a conversation about tangent lines share one window." loading="eager">
+            <a class="zoom" href="../media/workbench.png?v=0.1.7" aria-label="Enlarge Full Workbench">
+              <img src="../media/workbench.png?v=0.1.7" width="2880" height="1856" alt="A calculus note, its function plot, and a conversation about tangent lines share one window." loading="eager">
             </a>
             <figcaption>
               <span>A calculus note, its function plot, and a conversation about tangent lines share one window.</span>
-              <a class="zoom" href="../media/workbench.png?v=0.1.5">Full size ↗</a>
+              <a class="zoom" href="../media/workbench.png?v=0.1.7">Full size ↗</a>
             </figcaption>
           </figure>
 
           <figure data-frame="book" hidden>
-            <a class="zoom" href="../media/book.png?v=0.1.5" aria-label="Enlarge Math Note">
-              <img src="../media/book.png?v=0.1.5" width="1600" height="1580" alt="A right-aligned plot shows the parabola and its tangent alongside the derivation." loading="lazy">
+            <a class="zoom" href="../media/book.png?v=0.1.7" aria-label="Enlarge Math Note">
+              <img src="../media/book.png?v=0.1.7" width="1440" height="2320" alt="The plot shows where a parabola and its tangent meet. The derivation follows below." loading="lazy">
             </a>
             <figcaption>
-              <span>A right-aligned plot shows the parabola and its tangent alongside the derivation.</span>
-              <a class="zoom" href="../media/book.png?v=0.1.5">Full size ↗</a>
+              <span>The plot shows where a parabola and its tangent meet. The derivation follows below.</span>
+              <a class="zoom" href="../media/book.png?v=0.1.7">Full size ↗</a>
             </figcaption>
           </figure>
 
           <figure data-frame="conversation" hidden>
-            <a class="zoom" href="../media/conversation.png?v=0.1.5" aria-label="Enlarge Agent Conversation">
-              <img src="../media/conversation.png?v=0.1.5" width="696" height="1680" alt="The Agent uses an equation and a table to show how the error changes with distance from the tangent point." loading="lazy">
+            <a class="zoom" href="../media/conversation.png?v=0.1.7" aria-label="Enlarge Agent Conversation">
+              <img src="../media/conversation.png?v=0.1.7" width="704" height="1752" alt="The Agent uses an equation and a table to show how the error changes with distance from the tangent point." loading="lazy">
             </a>
             <figcaption>
               <span>The Agent uses an equation and a table to show how the error changes with distance from the tangent point.</span>
-              <a class="zoom" href="../media/conversation.png?v=0.1.5">Full size ↗</a>
+              <a class="zoom" href="../media/conversation.png?v=0.1.7">Full size ↗</a>
+            </figcaption>
+          </figure>
+
+          <figure data-frame="history" hidden>
+            <a class="zoom" href="../media/history.png?v=0.1.7" aria-label="Compare two versions of a note">
+              <img src="../media/history.png?v=0.1.7" width="2432" height="1776" alt="Compare two versions of a note" loading="lazy">
+            </a>
+            <figcaption>
+              <span>Select a save on the left to compare headings. Restoring an older version keeps the current note in history.</span>
+              <a class="zoom" href="../media/history.png?v=0.1.7">View full size ↗</a>
             </figcaption>
           </figure>
         </div>
@@ -149,9 +160,9 @@
         <p>Open any folder or existing Obsidian vault directly. No proprietary database—your `.md` notes and original PDFs stay on your disk.</p>
       </div>
       <div class="pillar">
-        <span class="pillar-num">02 / REVIEW FIRST</span>
-        <h3>Review-First AI Writes</h3>
-        <p>Every AI draft and wiki edit lands in a private review queue and renders as an in-editor diff with revision checks before saving.</p>
+        <span class="pillar-num">02 / DOCUMENT HISTORY</span>
+        <h3>Compare and restore notes</h3>
+        <p>Browse saves by hour, then step through each change. Restoring a note adds a new version and keeps later edits available.</p>
       </div>
       <div class="pillar">
         <span class="pillar-num">03 / HYBRID SEARCH</span>
@@ -389,16 +400,16 @@
     </section>
 
     <!-- ==================================================================
-         Section 3: Interactive Walkthrough (Source -> Wiki Diff -> Task)
+         Section 3: Interactive Walkthrough (Source -> Document History -> Task)
          ================================================================== -->
     <section class="section" id="walkthrough">
       <div class="container">
         <div class="section-head reveal">
           <div>
             <span class="eyebrow">Interactive Walkthrough · Illustrative Flow</span>
-            <h2>Try the loop: from field note to reviewed wiki &amp; follow-up task.</h2>
+            <h2>Which route is cooler? Check the field notes.</h2>
           </div>
-          <p>OcelotShift keeps every claim auditable and every edit reviewable. Step through this illustrative example to see how reading, wiki diffing, and durable tasks connect.</p>
+          <p>A wiki edit turned an observation about shade into a claim about temperature. In this example, trace the source, recover the earlier wording and plan what to measure next.</p>
         </div>
 
         <div class="walkthrough-shell reveal" aria-label="Interactive research workflow demo">
@@ -409,8 +420,8 @@
             </div>
             <div class="walkthrough-steps" role="group" aria-label="Choose walkthrough step">
               <button type="button" data-scene="0" aria-pressed="true"><span class="step-badge">01</span> Read Source</button>
-              <button type="button" data-scene="1" aria-pressed="false"><span class="step-badge">02</span> Review Wiki Diff</button>
-              <button type="button" data-scene="2" aria-pressed="false"><span class="step-badge">03</span> Durable Follow-up</button>
+              <button type="button" data-scene="1" aria-pressed="false"><span class="step-badge">02</span> Compare Versions</button>
+              <button type="button" data-scene="2" aria-pressed="false"><span class="step-badge">03</span> Follow-up Task</button>
             </div>
           </div>
 
@@ -434,27 +445,28 @@
                 <div class="tool-trace">✓ Read Sources/Field journal.md · rev:a4f2</div>
                 <p class="agent-reply">The journal supports comparing <strong>continuous shade</strong><span class="footnote-sup">1</span>. It contains no temperature measurements, so we cannot claim one route is cooler yet.</p>
               </div>
-              <button class="agent-next" type="button" data-open="1">Next: Review Wiki Diff →</button>
+              <button class="agent-next" type="button" data-open="1">Next: Compare Versions →</button>
             </aside>
           </div>
 
-          <!-- Scene 1: Wiki Review -->
+          <!-- Scene 1: Document History -->
           <div class="scene-grid" data-panel="1" hidden>
             <article class="scene-doc">
               <span class="doc-breadcrumb">wiki / urban-walks / synthesis / Route comparison.md</span>
               <h3>Shade along the walk</h3>
-              <span class="doc-meta">In-editor read-only review · Source revision verified</span>
-              <p>The agent checked existing wiki pages first and drafted a targeted update backed by the source:</p>
-              <div class="diff-box">
-                <del>− Plane Tree Road is cooler than the square route.</del>
-                <ins>+ Three consecutive blocks on Plane Tree Road were shaded; the square route was exposed across the crossing. [^1]</ins>
+              <span class="doc-meta" data-comparison>Document history · June 12, 2:10 PM → Current document</span>
+              <p data-comparison>The earlier version described the shade. The current note claims one route is cooler, but nobody measured the temperature.</p>
+              <div class="diff-box" data-comparison>
+                <del>− Plane trees shade three blocks. The square has shelter at its entrance, but the crossing is exposed. [^1]</del>
+                <ins>+ Plane Tree Road is cooler than the square route.</ins>
               </div>
+              <p data-restored hidden>Plane trees shade three blocks. The square has shelter at its entrance, but the crossing is exposed. [^1]</p>
               <div class="diff-actions">
-                <button class="btn-accept" type="button" data-accept-diff data-state="pending" data-label-pending="Accept &amp; Write to Wiki" data-label-accepted="Accepted &amp; Saved ✓ (Click to reset)">Accept &amp; Write to Wiki</button>
+                <button class="btn-restore" type="button" data-restore data-reset="Reset example">Restore this version</button>
                 <button class="btn-source" type="button" data-open="0">[^1] Source: Field journal.md ↗</button>
               </div>
-              <div class="accepted-banner" data-accepted-banner hidden>
-                ✓ Verified revision and saved to wiki/urban-walks/synthesis/Route comparison.md. Private review draft cleaned up.
+              <div class="restored-banner" data-restored role="status" hidden>
+                <strong>Saved as a new version. The previous wording is still in history.</strong>
               </div>
             </article>
             <aside class="scene-agent">
@@ -463,11 +475,11 @@
                   <span class="agent-id"><img src="../ocelot.svg" alt="" width="22" height="22"> Ocelot Agent</span>
                   <span class="agent-model-tag">/wiki skill loaded</span>
                 </div>
-                <div class="user-bubble">Update the route comparison page with this finding.</div>
-                <div class="tool-trace">✓ Staged draft .ocelot-shift/drafts/8c1e…md (+1 −1)</div>
-                <p class="agent-reply">Replaced the unsupported temperature claim and attached <code>[^1]</code>. Inspect the diff on the left, then accept, edit, or discard.</p>
+                <div class="user-bubble">Which version matches the field journal?</div>
+                <div class="tool-trace">✓ Compared the 2:10 PM version with the current note</div>
+                <p class="agent-reply">The 2:10 PM version describes the shade and cites the journal <code>[^1]</code>. To compare temperatures, measure both routes at the same time.</p>
               </div>
-              <button class="agent-next" type="button" data-open="2">Next: Durable Follow-up →</button>
+              <button class="agent-next" type="button" data-open="2">Next: Follow-up Task →</button>
             </aside>
           </div>
 
@@ -477,11 +489,11 @@
               <span class="doc-breadcrumb">tasks / Observation plan · Pi Durable</span>
               <h3>What should we measure next?</h3>
               <span class="doc-meta">AI Task · List, Board &amp; Week/Month Calendar views</span>
-              <p>Delegate preparation of the next sampling sheet to a background AI task while keeping field work on your own list:</p>
+              <p>The agent prepares the sampling sheet in the background. The field visit stays on your list.</p>
               <ul class="task-list">
                 <li>
                   <span class="task-check done" aria-hidden="true">✓</span>
-                  <span><strong>Sampling sheet drafted:</strong> Ready for review with fields for timestamp, block, shade coverage, and ambient temperature.</span>
+                  <span><strong>Sampling sheet saved</strong> with columns for time, location, shade coverage and temperature.</span>
                 </li>
                 <li>
                   <span class="task-check" aria-hidden="true"></span>
@@ -496,8 +508,8 @@
                   <span class="agent-model-tag">/tasks · Background Queue</span>
                 </div>
                 <div class="user-bubble">Prepare a checklist for the missing evidence and schedule it for Saturday.</div>
-                <div class="tool-trace">✓ Scheduled · Waiting for your acceptance before marking done</div>
-                <p class="agent-reply">The draft checklist is ready. OcelotShift never treats a model reply as automatic completion—tasks finish only after you accept the outcome.</p>
+                <div class="tool-trace">✓ Sheet saved · Field visit scheduled for Saturday</div>
+                <p class="agent-reply">Use the same instrument and measurement height on Saturday. Once you fill in the sheet, I can compare temperatures along the two routes.</p>
               </div>
               <button class="agent-next" type="button" data-open="0">Back to Step 1: Read Source ↺</button>
             </aside>
@@ -535,7 +547,7 @@
             <div class="skill-panel" data-skill-panel="wiki">
               <div class="skill-panel-head">
                 <span class="skill-cmd">/wiki · Knowledge Compilation</span>
-                <span class="skill-badge">Reviewable</span>
+                <span class="skill-badge">Version history</span>
               </div>
               <p>Compiles raw sources through inventory, extraction, planning, drafting, and verification—organizing pages under <code>wiki/topic/{source,concept,entity,synthesis,decision}</code> with revision checks and <code>[^1]</code> footnotes.</p>
               <div class="skill-example">/wiki Compile the three sparse-attention papers in my Inbox into wiki/ml/, updating existing concept pages first.</div>
@@ -645,14 +657,14 @@
               <li><strong>Notes &amp; Manuscripts:</strong> Plain Markdown (<code>.md</code>) files inside your local vault folder—ready for Git or any editor.</li>
               <li><strong>PDFs &amp; Annotations:</strong> Original PDFs remain untouched; highlights and citation anchors live separately.</li>
               <li><strong>Search &amp; Rerank Models:</strong> SQLite FTS5, local semantic embeddings, and optional Qwen3-Reranker run locally.</li>
-              <li><strong>Conversations &amp; Drafts:</strong> Persisted per vault inside <code>.ocelot-shift/</code>, isolated when you switch vaults.</li>
+              <li><strong>Document history</strong> stays in <code>.ocelot-shift/snapshots</code> inside your vault. Expand an hour to inspect individual saves.</li>
             </ul>
           </div>
 
           <div class="trust-col">
             <h3>Explicit Guardrails &amp; Network</h3>
             <ul>
-              <li><strong>Three Approval Modes:</strong> Choose Ask, Auto-Approve, or Full Access per session—or disable shell execution entirely.</li>
+              <li><strong>Write permissions</strong> let you approve each agent edit or allow direct saves. Each save is recorded in history.</li>
               <li><strong>Safe Deletion:</strong> AI file deletions must go through <code>@ocelot/sdk</code> confirmation and system Trash; direct shell deletion is intercepted.</li>
               <li><strong>Opt-in Network:</strong> Network calls occur only for your configured online LLM providers or explicit web fetch/search tools.</li>
             </ul>
@@ -674,8 +686,13 @@
 
         <div class="faq-list">
           <details class="faq-item" open>
+            <summary>What happens to pending proposals when I upgrade from 0.1.6?</summary>
+            <p>Finish any proposals you want to keep in the old version before updating. Document history replaces the review queue in 0.1.7. Only saved edits appear in history. Ask mode prompts before agent writes. Auto-Approve and Full Access allow direct saves.</p>
+          </details>
+
+          <details class="faq-item" open>
             <summary>How do I install OcelotShift on macOS?</summary>
-            <p>Download the Apple Silicon <code>.dmg</code>, open it, and drag <code>OcelotShift.app</code> into Applications. Version <span data-version>v0.1.5</span> is ad-hoc signed and not yet notarized by Apple; if Gatekeeper prompts on first launch, Control-click the app in Applications and choose Open, or allow it in System Settings → Privacy &amp; Security. Checksums are included in the GitHub release notes.</p>
+            <p>Download the Apple Silicon <code>.dmg</code>, open it, and drag <code>OcelotShift.app</code> into Applications. Version <span data-version>v0.1.7</span> is ad-hoc signed and not yet notarized by Apple; if Gatekeeper prompts on first launch, Control-click the app in Applications and choose Open, or allow it in System Settings → Privacy &amp; Security. Checksums are included in the GitHub release notes.</p>
           </details>
 
           <details class="faq-item">
@@ -707,8 +724,8 @@
         <p>Download OcelotShift for macOS, point it at a local folder, and start reading, plotting, and compiling a wiki with your agent.</p>
       </div>
       <div class="cta-group">
-        <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.5/OcelotShift-0.1.5-macOS-arm64.dmg">
-          <span>Download for macOS (<span data-version>v0.1.5</span>)</span>
+        <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.7/OcelotShift-0.1.7-macOS-arm64.dmg">
+          <span>Download for macOS (<span data-version>v0.1.7</span>)</span>
           <span aria-hidden="true">↓</span>
         </a>
         <a class="cta-secondary" href="https://github.com/YeeZC/ocelot-shift-releases/releases">

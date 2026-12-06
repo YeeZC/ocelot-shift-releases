@@ -128,7 +128,7 @@
   }
 
   /* ------------------------------------------------------------------
-   * 4. Interactive Walkthrough (Source -> Wiki Diff -> Durable Task)
+   * 4. Interactive Walkthrough (Source -> Document History -> Durable Task)
    * ------------------------------------------------------------------ */
   const sceneButtons = document.querySelectorAll('[data-scene]');
   const scenePanels = document.querySelectorAll('[data-panel]');
@@ -155,20 +155,16 @@
     });
   }
 
-  const acceptBtn = document.querySelector('[data-accept-diff]');
-  const acceptedBanner = document.querySelector('[data-accepted-banner]');
-  if (acceptBtn && acceptedBanner) {
-    acceptBtn.addEventListener('click', () => {
-      const accepted = acceptBtn.dataset.state === 'accepted';
-      if (accepted) {
-        acceptBtn.dataset.state = 'pending';
-        acceptBtn.textContent = acceptBtn.dataset.labelPending;
-        acceptedBanner.hidden = true;
-      } else {
-        acceptBtn.dataset.state = 'accepted';
-        acceptBtn.textContent = acceptBtn.dataset.labelAccepted;
-        acceptedBanner.hidden = false;
-      }
+  const restore = document.querySelector('[data-restore]');
+  if (restore) {
+    const label = restore.textContent;
+    const comparison = document.querySelectorAll('[data-comparison]');
+    const restored = document.querySelectorAll('[data-restored]');
+    restore.addEventListener('click', () => {
+      const showSaved = restored[0].hidden;
+      for (const node of comparison) node.hidden = showSaved;
+      for (const node of restored) node.hidden = !showSaved;
+      restore.textContent = showSaved ? restore.dataset.reset : label;
     });
   }
 
@@ -191,7 +187,7 @@
   }
 
   /* ------------------------------------------------------------------
-   * 6. Dynamic GitHub Releases DMG Resolver (with v0.1.5 fallback)
+   * 6. Keep the bundled download when GitHub is unavailable or stale
    * ------------------------------------------------------------------ */
   async function resolveLatestRelease() {
     const response = await fetch(
@@ -200,20 +196,18 @@
     );
     if (!response.ok) return;
     const release = await response.json();
-    const dmg = release.assets?.find((asset) => /-macOS-arm64\.dmg$/.test(asset.name));
-    if (
-      dmg?.browser_download_url &&
-      dmg.browser_download_url.startsWith('https://github.com/YeeZC/ocelot-shift-releases/releases/download/')
-    ) {
-      for (const link of document.querySelectorAll('[data-download]')) {
-        link.href = dmg.browser_download_url;
-      }
-    }
-    if (release.tag_name) {
-      for (const badge of document.querySelectorAll('[data-version]')) {
-        badge.textContent = release.tag_name;
-      }
-    }
+    const tag = release.tag_name;
+    const badges = document.querySelectorAll('[data-version]');
+    if (!/^v\d+\.\d+\.\d+$/.test(tag) || release.draft || release.prerelease) return;
+    const current = badges[0]?.textContent.trim();
+    if (current && tag.localeCompare(current, 'en', { numeric: true }) < 0) return;
+
+    // Update the version and installer together, only for matching arm64 releases.
+    const name = `OcelotShift-${tag.slice(1)}-macOS-arm64.dmg`;
+    const url = `https://github.com/YeeZC/ocelot-shift-releases/releases/download/${tag}/${name}`;
+    if (!release.assets?.some(asset => asset.name === name && asset.browser_download_url === url)) return;
+    for (const link of document.querySelectorAll('[data-download]')) link.href = url;
+    for (const badge of badges) badge.textContent = tag;
   }
   resolveLatestRelease().catch(() => {});
 
