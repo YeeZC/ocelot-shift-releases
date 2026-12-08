@@ -695,6 +695,47 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
   max-width: 48ch;
 }
 
+.clipper {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.clipper p {
+  margin: 20px 0 24px;
+}
+
+.clipper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.clipper-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.clipper-actions .cta-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: none;
+}
+
+.clipper-link {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.clipper-link:hover {
+  text-decoration-thickness: 2px;
+}
+
 /* ==========================================================================
    Asymmetric Bento Grid — Capabilities
    ========================================================================== */

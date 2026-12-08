@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./site.css?v=0.1.7">
+  <link rel="stylesheet" href="./site.css?v=0.1.7-clipper">
   <script defer src="./site.js?v=0.1.7"></script>
 </head>
 <body>
@@ -83,6 +83,7 @@
           <div class="download-meta">
             Apple Silicon (arm64) · <span data-version>v0.1.8</span> · 纯本地文件夹，零云端锁定
           </div>
+          <a class="clipper-link" href="https://chromewebstore.google.com/detail/ocelotshift-web-clipper/oolddbkfadgbjpjhlcodimdkonjknkcc">安装 Web Clipper Chrome 扩展 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
@@ -314,6 +315,25 @@
             </svg>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="web-clipper" aria-labelledby="clipper-title">
+      <div class="container section-head clipper">
+        <div>
+          <span class="eyebrow">OcelotShift Web Clipper</span>
+          <h2 id="clipper-title">把网页剪藏成 Markdown 笔记</h2>
+          <p>在 Chrome 中剪藏整篇文章、选中的段落或多处高亮，保留原文链接。编辑后可以复制正文、下载 Markdown 文件，或发送到 OcelotShift 桌面端审阅。</p>
+          <div class="clipper-actions">
+            <a class="cta-primary" href="https://chromewebstore.google.com/detail/ocelotshift-web-clipper/oolddbkfadgbjpjhlcodimdkonjknkcc">添加至 Chrome <span aria-hidden="true">↗</span></a>
+            <a class="clipper-link" href="./web-clipper-privacy.html">隐私政策</a>
+          </div>
+        </div>
+        <figure>
+          <a class="zoom" href="./media/web-clipper.png">
+            <img src="./media/web-clipper.png" width="1280" height="800" loading="lazy" alt="Web Clipper 在网页旁展示可编辑的 Markdown 正文">
+          </a>
+        </figure>
       </div>
     </section>
 
@@ -746,6 +766,7 @@
         <span>OcelotShift</span>
       </div>
       <div class="footer-links">
+        <a href="#web-clipper">Web Clipper</a>
         <a href="https://github.com/YeeZC/ocelot-shift-releases/releases">版本记录与下载 ↗</a>
         <a href="https://github.com/YeeZC/ocelot-shift-releases">GitHub 仓库 ↗</a>
         <a href="en/" hreflang="en">English</a>
