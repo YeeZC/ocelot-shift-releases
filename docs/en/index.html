@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../site.css?v=0.1.7-clipper">
-  <script defer src="../site.js?v=0.1.7"></script>
+  <script defer src="../site.js?v=0.1.14"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,7 +24,7 @@
       <a class="brand" href="./">
         <img src="../ocelot.svg" alt="" width="30" height="30">
         <span>OcelotShift</span>
-        <span class="brand-version" data-version>v0.1.8</span>
+        <span class="brand-version" data-version>v0.1.14</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
@@ -47,7 +47,7 @@
           </svg>
         </button>
         <a class="lang-link" href="../" hreflang="zh-CN">中文</a>
-        <a class="header-cta" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.8/OcelotShift-0.1.8-macOS-arm64.dmg">
+        <a class="header-cta" href="#download">
           Download <span aria-hidden="true">↓</span>
         </a>
       </div>
@@ -63,25 +63,25 @@
         <div class="hero-copy">
           <div class="hero-eyebrow">
             <span class="dot" aria-hidden="true"></span>
-            <span>Local-First Markdown Vault · Built-in Pi Agent · macOS Apple Silicon</span>
+            <span>Local-First Markdown Vault · Built-in Pi Agent · macOS</span>
           </div>
           <h1>Work with an Agent.<br>Keep <em>every source</em> local.</h1>
           <p>Read PDFs alongside your notes and ask the agent to build a wiki with citations. Open document history to compare edits and bring back any saved version.</p>
         </div>
 
-        <div class="hero-download">
+        <div class="hero-download" id="download" style="scroll-margin-top: 100px">
           <div class="cta-group">
-            <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.8/OcelotShift-0.1.8-macOS-arm64.dmg">
-              <span>Download for macOS</span>
+            <a class="cta-primary" data-download="arm64" href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.14/OcelotShift-darwin-arm64.zip">
+              <span>Apple Silicon</span>
               <span aria-hidden="true">↓</span>
             </a>
-            <a class="cta-secondary" href="https://github.com/YeeZC/ocelot-shift-releases/releases">
-              <span>Releases &amp; Checksums</span>
-              <span aria-hidden="true">↗</span>
+            <a class="cta-secondary" data-download="amd64" href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.14/OcelotShift-darwin-amd64.zip">
+              <span>Intel Mac</span>
+              <span aria-hidden="true">↓</span>
             </a>
           </div>
           <div class="download-meta">
-            Apple Silicon (arm64) · <span data-version>v0.1.8</span> · Plain local folders, zero lock-in
+            macOS · <span data-version>v0.1.14</span> · <a class="clipper-link" href="https://github.com/YeeZC/ocelot-shift-releases/releases">Releases &amp; checksums ↗</a>
           </div>
           <a class="clipper-link" href="https://chromewebstore.google.com/detail/ocelotshift-web-clipper/oolddbkfadgbjpjhlcodimdkonjknkcc">Get Web Clipper for Chrome <span aria-hidden="true">↗</span></a>
         </div>
@@ -103,7 +103,7 @@
           <div class="window-chrome">
             <img src="../ocelot.svg" alt="" width="16" height="16">
             <div class="window-title" data-window-title>OcelotShift — Math Notebook / Tangent Line Approximation</div>
-            <span class="window-zoom">macOS · v0.1.7</span>
+            <span class="window-zoom">macOS · <span data-version>v0.1.14</span></span>
           </div>
 
           <figure data-frame="workbench">
@@ -701,7 +701,7 @@
         <div>
           <span class="eyebrow">FAQ &amp; Installation</span>
           <h2 style="font-size:clamp(28px,3.2vw,42px);line-height:1.14;letter-spacing:-0.032em;color:var(--ink-strong);">Workspace &amp; Installation</h2>
-          <p style="margin-top:14px;color:var(--muted);font-size:15.5px;">Native macOS Apple Silicon installers, release notes, and SHA-256 checksums are published on GitHub Releases.</p>
+          <p style="margin-top:14px;color:var(--muted);font-size:15.5px;">Downloads for Apple Silicon and Intel Macs, release notes, and SHA-256 checksums are published on GitHub Releases.</p>
         </div>
 
         <div class="faq-list">
@@ -712,7 +712,7 @@
 
           <details class="faq-item" open>
             <summary>How do I install OcelotShift on macOS?</summary>
-            <p>Download the Apple Silicon <code>.dmg</code>, open it, and drag <code>OcelotShift.app</code> into Applications. Version <span data-version>v0.1.8</span> is ad-hoc signed and not yet notarized by Apple; if Gatekeeper prompts on first launch, Control-click the app in Applications and choose Open, or allow it in System Settings → Privacy &amp; Security. Checksums are included in the GitHub release notes.</p>
+            <p>In About This Mac, choose Apple Silicon for an Apple M-series chip or Intel Mac for an Intel processor. Unzip the <span data-version>v0.1.14</span> download and drag <code>OcelotShift.app</code> into Applications.</p>
           </details>
 
           <details class="faq-item">
@@ -744,8 +744,8 @@
         <p>Download OcelotShift for macOS, point it at a local folder, and start reading, plotting, and compiling a wiki with your agent.</p>
       </div>
       <div class="cta-group">
-        <a class="cta-primary" data-download href="https://github.com/YeeZC/ocelot-shift-releases/releases/download/v0.1.8/OcelotShift-0.1.8-macOS-arm64.dmg">
-          <span>Download for macOS (<span data-version>v0.1.8</span>)</span>
+        <a class="cta-primary" href="#download">
+          <span>Download for macOS (<span data-version>v0.1.14</span>)</span>
           <span aria-hidden="true">↓</span>
         </a>
         <a class="cta-secondary" href="https://github.com/YeeZC/ocelot-shift-releases/releases">

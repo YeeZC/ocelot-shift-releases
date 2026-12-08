@@ -202,11 +202,15 @@
     const current = badges[0]?.textContent.trim();
     if (current && tag.localeCompare(current, 'en', { numeric: true }) < 0) return;
 
-    // Update the version and installer together, only for matching arm64 releases.
-    const name = `OcelotShift-${tag.slice(1)}-macOS-arm64.dmg`;
-    const url = `https://github.com/YeeZC/ocelot-shift-releases/releases/download/${tag}/${name}`;
-    if (!release.assets?.some(asset => asset.name === name && asset.browser_download_url === url)) return;
-    for (const link of document.querySelectorAll('[data-download]')) link.href = url;
+    // Keep both Mac downloads and all version labels on the same release.
+    const downloads = new Map();
+    for (const link of document.querySelectorAll('[data-download]')) {
+      const name = `OcelotShift-darwin-${link.dataset.download}.zip`;
+      const url = `https://github.com/YeeZC/ocelot-shift-releases/releases/download/${tag}/${name}`;
+      if (!release.assets?.some(asset => asset.name === name && asset.browser_download_url === url)) return;
+      downloads.set(link, url);
+    }
+    for (const [link, url] of downloads) link.href = url;
     for (const badge of badges) badge.textContent = tag;
   }
   resolveLatestRelease().catch(() => {});
